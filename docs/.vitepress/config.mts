@@ -1131,7 +1131,46 @@ function aboutSidebar5() {
   ]
 }
 
-/** 其他内容：暂时未归入五栏目的旧文章，保留原路径并通过低调入口可达 */
+/** 学习笔记总入口：技术体系 + 面试/成长/工具等笔记分区 */
+function notesSidebar() {
+  return [
+    {
+      text: '学习笔记',
+      collapsed: false,
+      items: [
+        { text: '笔记总览', link: '/notes/' },
+        { text: '最近更新', link: '/notes/recent' }
+      ]
+    },
+    {
+      text: '技术体系',
+      collapsed: false,
+      items: [
+        { text: '技术体系总览', link: '/tech-system/' },
+        { text: 'Java', link: '/java/base-overview' },
+        { text: '数据库', link: '/database/overview' },
+        { text: 'Redis', link: '/redis/' },
+        { text: '框架与中间件', link: '/framework/overview' },
+        { text: '消息队列', link: '/mq/overview' }
+      ]
+    },
+    {
+      text: '学习与生活',
+      collapsed: false,
+      items: [
+        { text: '就业与面试', link: '/guide/' },
+        { text: '成长与目标', link: '/growth/' },
+        { text: '生活记录', link: '/life/' },
+        { text: '开发工具', link: '/devtools/' },
+        { text: '资源收藏', link: '/resources/' },
+        { text: '英语口语', link: '/english-speaking/' },
+        { text: '更多索引', link: '/more/' }
+      ]
+    }
+  ]
+}
+
+/** 其他内容：暂时未归入主栏目的旧文章，保留原路径并通过入口可达 */
 function moreSidebar() {
   return [
     {
@@ -1139,6 +1178,7 @@ function moreSidebar() {
       collapsed: true,
       items: [
         { text: '内容索引', link: '/more/' },
+        { text: '笔记总览', link: '/notes/' },
         { text: '就业与面试', link: '/guide/' },
         { text: '学习与成长', link: '/growth/' },
         { text: '生活记录', link: '/life/' },
@@ -1151,26 +1191,30 @@ function moreSidebar() {
   ]
 }
 
+const base = '/my-vitepress-site/'
+
 export default defineConfig({
   title: "一口三个馍",
-  description: "Java 全栈开发 · AI 应用工程 · 个人技术作品集",
-  base: '/my-vitepress-site/',
+  description: "Java 全栈开发 · AI 应用工程 · 个人学习笔记与技术作品集",
+  base,
   // 本地安全验证：通过 VITEPRESS_OUT_DIR 把产物输出到独立目录，避免清空 dist。
   // 未设置时使用 VitePress 默认 docs/.vitepress/dist，CI 部署行为不变。
   outDir: process.env.VITEPRESS_OUT_DIR || undefined,
   ignoreDeadLinks: true,
-  
+  // 页面底部显示 Git 最后提交时间（CI 需 fetch-depth: 0）
+  lastUpdated: true,
+
   // Head 配置 - 用于设置 favicon 等 meta 标签
   head: [
-    ['link', { rel: 'icon', href: '/logo.svg' }]
+    ['link', { rel: 'icon', href: `${base}logo.svg` }]
   ],
   
   themeConfig: {
     // Logo 配置
     logo: '/logo.svg',
     
-    // 一级栏目：首页 / 产品实例 / 解决方案 / AI 赋能与个人提效 / 关于我
-    // 五项顺序固定，一级导航不设下拉菜单，各栏目的分类统一放在左侧 sidebar。
+    // 一级栏目：首页 / 产品实例 / 解决方案 / AI / 学习笔记 / 关于我
+    // 一级导航不设下拉菜单，各栏目的分类统一放在左侧 sidebar。
     nav: [
       { text: '首页', link: '/' },
       {
@@ -1184,6 +1228,11 @@ export default defineConfig({
         activeMatch: '^\\/scenarios(\\/|$)'
       },
       { text: 'AI 赋能与个人提效', link: '/ai/', activeMatch: '^\\/ai(\\/|$)' },
+      {
+        text: '学习笔记',
+        link: '/notes/',
+        activeMatch: '^\\/(notes|tech-system|java|database|redis|framework|mq|guide|growth|life|devtools|resources|english-speaking|more)(\\/|$)'
+      },
       { text: '关于我', link: '/about/', activeMatch: '^\\/about(\\/|$)' }
     ],
 
@@ -1228,6 +1277,8 @@ export default defineConfig({
       '/ai/': aiSidebar5(),
       // 关于我（5 类）
       '/about/': aboutSidebar5(),
+      // 学习笔记总入口
+      '/notes/': notesSidebar(),
       // 其他栏目：各自独立侧栏（2026-10-31 修复 —— 原 11 个路径共用 moreSidebar，230 篇无导航入口）
       '/more/': moreSidebar(),
       '/guide/': guideSidebar(),
@@ -1240,31 +1291,30 @@ export default defineConfig({
       '/open-source/': moreSidebar()
     },
 
-    // 启用本地搜索 - 显示永久搜索框
-    // search: {
-    //   provider: 'local',
-    //   options: {
-    //     showSearchButton: true,
-    //     locales: {
-    //       root: {
-    //         translations: {
-    //           button: {
-    //             buttonText: '🔍 搜索文档',
-    //             buttonAriaLabel: '搜索文档'
-    //           },
-    //           modal: {
-    //             noResultsText: '无法找到相关结果',
-    //             resetButtonTitle: '清除查询条件',
-    //             footer: {
-    //               selectText: '选择',
-    //               navigateText: '切换'
-    //             }
-    //           }
-    //         }
-    //       }
-    //     }
-    //   }
-    // },
+    // 本地全文搜索
+    search: {
+      provider: 'local',
+      options: {
+        locales: {
+          root: {
+            translations: {
+              button: {
+                buttonText: '搜索笔记',
+                buttonAriaLabel: '搜索笔记'
+              },
+              modal: {
+                noResultsText: '无法找到相关结果',
+                resetButtonTitle: '清除查询条件',
+                footer: {
+                  selectText: '选择',
+                  navigateText: '切换'
+                }
+              }
+            }
+          }
+        }
+      }
+    },
 
     socialLinks: [
       { icon: 'github', link: 'https://github.com/gao-shu', ariaLabel: 'GitHub' },

@@ -14,6 +14,9 @@ hero:
       text: 查看简历
       link: /guide/my-resume
     - theme: alt
+      text: 学习笔记
+      link: /notes/
+    - theme: alt
       text: 应用与项目
       link: /apps/
     - theme: alt

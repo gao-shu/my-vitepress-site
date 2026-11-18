@@ -15,6 +15,9 @@ jobs:
     steps:
       - name: 拉代码
         uses: actions/checkout@v4
+        with:
+          # lastUpdated 需要完整提交历史，否则日期会不准
+          fetch-depth: 0
 
       - name: Node环境
         uses: actions/setup-node@v4
