@@ -13,7 +13,7 @@
 - [开发前](/ai/productivity/dev-spec/01-foundation)
 - [开发中](/ai/productivity/dev-spec/02-lifecycle)
 - [开发后](/ai/productivity/dev-spec/03-quality)
-- [AI 赋能与个人提效](/ai/)
+- [AI 赋能](/ai/)
 - [AI 生产力](/ai/productivity/)
 - [编程开发提示词（29 条）](/ai/prompts/coding)
 

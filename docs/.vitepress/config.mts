@@ -1023,25 +1023,23 @@ function techSidebar5() {
   ]
 }
 
-/** AI 实践：5 个分类（保留 /ai/* 原路径，business 作为案例子组兜底） */
+/** AI 赋能：个人赋能与企业赋能两条线。
+ *  顺序：总览 → AI 企业 → AI 个人·编程 → AI 个人·商业 → AI 个人·提示词。
+ *  路径保持 /ai/* 原结构（enterprise / productivity / business / prompts）。 */
 function aiSidebar5() {
   return [
-    { text: 'AI 赋能与个人提效', collapsed: false, items: [{ text: '模块总览', link: '/ai/' }] },
+    { text: '总览', collapsed: false, items: [{ text: '模块总览', link: '/ai/' }] },
     {
-      text: '提示词工程 · 六类',
+      // 企业赋能：面向团队 / 组织的 AI 落地，与个人提效分开。
+      text: 'AI 企业',
       collapsed: true,
       items: [
-        { text: '提示词库总览', link: '/ai/prompts/' },
-        { text: '编程开发', link: '/ai/prompts/coding' },
-        { text: '写作与表达', link: '/ai/prompts/writing' },
-        { text: '分析与决策', link: '/ai/prompts/analysis' },
-        { text: '学习与理解', link: '/ai/prompts/learning' },
-        { text: '创意与内容', link: '/ai/prompts/creation' },
-        { text: '角色与系统提示词', link: '/ai/prompts/agent' }
+        { text: '企业赋能总览', link: '/ai/enterprise/' }
       ]
     },
     {
-      text: 'AI 辅助编程',
+      // 个人赋能 · 编程：AI 辅助开发与日常自动化，原 productivity 目录。
+      text: 'AI 个人 — 编程',
       collapsed: true,
       items: [
         { text: 'AI 辅助编程工作流', link: '/ai/productivity/ai-coding-workflow' },
@@ -1057,13 +1055,7 @@ function aiSidebar5() {
             { text: 'Skills', link: '/ai/productivity/dev-spec/skills' },
             { text: 'Rules', link: '/ai/productivity/dev-spec/rules' }
           ]
-        }
-      ]
-    },
-    {
-      text: 'AI 工作流与自动化',
-      collapsed: true,
-      items: [
+        },
         { text: '用 AI 写自动化脚本', link: '/ai/productivity/automation-scripts' },
         { text: '用 AI 解决一个真实问题', link: '/ai/productivity/problem-solving' },
         { text: '文档、周报与沟通提效', link: '/ai/productivity/docs-and-report' },
@@ -1071,8 +1063,8 @@ function aiSidebar5() {
       ]
     },
     {
-      // 商业探索属于个人 AI 提效，不是交付型项目实例，故正文已搬回 /ai/business/。
-      text: 'AI 商业探索（搞钱）',
+      // 个人赋能 · 商业：副业 / 变现 / MVP，原 business 目录。
+      text: 'AI 个人 — 商业',
       collapsed: true,
       items: [
         { text: '商业探索总览', link: '/ai/business/' },
@@ -1084,6 +1076,20 @@ function aiSidebar5() {
         { text: 'AI 内容变现案例', link: '/ai/business/case-ai-content' },
         { text: '开发者工具变现案例', link: '/ai/business/case-dev-tools' },
         { text: '项目复盘模板', link: '/ai/business/retro-notes' }
+      ]
+    },
+    {
+      // 个人赋能 · 提示词：六类可复制模板。
+      text: 'AI 个人 — 提示词',
+      collapsed: true,
+      items: [
+        { text: '提示词库总览', link: '/ai/prompts/' },
+        { text: '编程开发', link: '/ai/prompts/coding' },
+        { text: '写作与表达', link: '/ai/prompts/writing' },
+        { text: '分析与决策', link: '/ai/prompts/analysis' },
+        { text: '学习与理解', link: '/ai/prompts/learning' },
+        { text: '创意与内容', link: '/ai/prompts/creation' },
+        { text: '角色与系统提示词', link: '/ai/prompts/agent' }
       ]
     }
   ]
@@ -1227,7 +1233,7 @@ export default defineConfig({
         link: '/scenarios/',
         activeMatch: '^\\/scenarios(\\/|$)'
       },
-      { text: 'AI 赋能与个人提效', link: '/ai/', activeMatch: '^\\/ai(\\/|$)' },
+      { text: 'AI 赋能', link: '/ai/', activeMatch: '^\\/ai(\\/|$)' },
       {
         text: '学习笔记',
         link: '/notes/',

@@ -6,4 +6,4 @@
 
 ---
 
-上一级：[AI 工具与选型](/ai/productivity/tool-selection) · [AI 实践总览](/ai/)
+上一级：[AI 工具与选型](/ai/productivity/tool-selection) · [AI 赋能总览](/ai/)

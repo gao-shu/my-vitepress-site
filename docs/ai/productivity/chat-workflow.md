@@ -6,4 +6,4 @@
 
 ---
 
-上一级：[AI 生产力](/ai/productivity/) · [AI 实践总览](/ai/)
+上一级：[AI 生产力](/ai/productivity/) · [AI 赋能总览](/ai/)

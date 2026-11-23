@@ -117,4 +117,4 @@ Cursor 工具适配指南 · WorkBuddy 工具适配指南 · 模板库独立页�
 
 ---
 
-配套：[AI 辅助编程工作流](/ai/productivity/ai-coding-workflow) · [AI 工具与选型](/ai/productivity/tool-selection) · [提示词库 · 编程开发](/ai/prompts/coding) · [返回 AI 赋能与个人提效](/ai/)
+配套：[AI 辅助编程工作流](/ai/productivity/ai-coding-workflow) · [AI 工具与选型](/ai/productivity/tool-selection) · [提示词库 · 编程开发](/ai/prompts/coding) · [返回 AI 赋能](/ai/)
