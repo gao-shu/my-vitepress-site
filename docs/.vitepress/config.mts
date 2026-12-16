@@ -11,283 +11,9 @@ import { defineConfig } from 'vitepress'
  * 现按栏目各自成栏，栏目内文章全部可达。
  * ───────────────────────────────────────────────────────────── */
 
-/** 就业与面试 /guide/ —— 36 篇，按方向分组 */
+/** @deprecated /guide/ 已并入 /about/，侧栏共用 aboutSidebar5 */
 function guideSidebar() {
-  return [
-    {
-      text: '求职材料',
-      collapsed: false,
-      items: [
-        { text: '面试准备指南', link: '/guide/' },
-        { text: '个人简历', link: '/guide/my-resume' }
-      ]
-    },
-    {
-      text: 'Python 面试',
-      collapsed: true,
-      items: [
-        { text: '总览', link: '/guide/python/' },
-        { text: '语言基础', link: '/guide/python/basics-interview' },
-        { text: '进阶特性', link: '/guide/python/advanced-interview' },
-        { text: '并发与 IO', link: '/guide/python/async-io-interview' },
-        { text: '并发与性能', link: '/guide/python/concurrency-interview' },
-        { text: '工程与依赖', link: '/guide/python/engineering-interview' },
-        { text: '实战场景题', link: '/guide/python/scenario-interview' },
-        { text: '项目讲述', link: '/guide/python/project-story' },
-        { text: '高频快答', link: '/guide/python/quick-qa' }
-      ]
-    },
-    {
-      text: 'Node.js / TypeScript 面试',
-      collapsed: true,
-      items: [
-        { text: '总览', link: '/guide/nodejs/' },
-        { text: '基础与事件循环', link: '/guide/nodejs/basics-interview' },
-        { text: 'TypeScript', link: '/guide/nodejs/typescript-interview' },
-        { text: '异步与并发', link: '/guide/nodejs/async-interview' },
-        { text: 'Electron 与上位机', link: '/guide/nodejs/electron-interview' },
-        { text: '实战场景题', link: '/guide/nodejs/scenario-interview' },
-        { text: '项目讲述', link: '/guide/nodejs/project-story' },
-        { text: '高频快答', link: '/guide/nodejs/quick-qa' }
-      ]
-    },
-    {
-      text: 'Agent 面试',
-      collapsed: true,
-      items: [
-        { text: '总览', link: '/guide/agent/' },
-        { text: '概念与边界', link: '/guide/agent/concepts-interview' },
-        { text: 'Tool Calling', link: '/guide/agent/tool-calling-interview' },
-        { text: '对比与选型', link: '/guide/agent/compare-interview' },
-        { text: '场景设计题', link: '/guide/agent/scenario-interview' },
-        { text: '可靠性与安全', link: '/guide/agent/reliability-interview' },
-        { text: '项目讲述', link: '/guide/agent/project-story' },
-        { text: '高频快答', link: '/guide/agent/quick-qa' }
-      ]
-    },
-    {
-      text: 'DevOps 面试',
-      collapsed: true,
-      items: [
-        { text: '总览', link: '/guide/devops/' },
-        { text: 'Docker', link: '/guide/devops/docker-interview' },
-        { text: 'Docker Compose', link: '/guide/devops/docker-compose-interview' },
-        { text: 'Kubernetes', link: '/guide/devops/k8s-interview' },
-        { text: 'CI/CD', link: '/guide/devops/cicd-interview' },
-        { text: '线上问题排查', link: '/guide/devops/monitoring-interview' }
-      ]
-    },
-    {
-      text: '英文技术面试',
-      collapsed: true,
-      items: [
-        { text: '总览', link: '/guide/english-interview/' },
-        { text: '自我介绍', link: '/guide/english-interview/self-introduction' },
-        { text: '90 天计划', link: '/guide/english-interview/90-day-plan' }
-      ]
-    }
-  ]
-}
-
-/** 简历与投递 /resume/ —— 7 篇 */
-function resumeSidebar() {
-  return [
-    {
-      text: '简历',
-      collapsed: false,
-      items: [
-        { text: '排版与编写避坑', link: '/resume/resume-guide' },
-        { text: '简历分析', link: '/resume/resume-analysis' },
-        { text: '专业技能（多版本）', link: '/resume/skills-versions' }
-      ]
-    },
-    {
-      text: '面试',
-      collapsed: false,
-      items: [
-        { text: '自我介绍与项目讲述', link: '/resume/interview-skills' },
-        { text: '专业技能问答', link: '/resume/skills-interview-prep' },
-        { text: 'Vue 高频题库', link: '/resume/vue-interview' }
-      ]
-    },
-    {
-      text: '投递',
-      collapsed: false,
-      items: [{ text: '投递平台与策略', link: '/resume/job-platform-strategy' }]
-    }
-  ]
-}
-
-/** 成长与学习计划 /growth/ —— 7 篇 */
-function growthSidebar() {
-  return [
-    {
-      text: '成长',
-      collapsed: false,
-      items: [{ text: '总览', link: '/growth/' }]
-    },
-    {
-      text: 'AI 认知',
-      collapsed: true,
-      items: [
-        { text: 'AI 能做什么、不能做什么', link: '/growth/ai-cognition/tech-boundary' },
-        { text: '个人智能体搭建入门', link: '/growth/ai-cognition/agent-basics' },
-        { text: '个人信息管道搭建', link: '/growth/ai-cognition/knowledge-pipeline' },
-        { text: '信息分析与判断框架', link: '/growth/ai-cognition/info-analysis' },
-        { text: 'AI 学习方法（费曼式）', link: '/growth/ai-cognition/learn-by-doing' },
-        { text: '主流 AI 工具全景', link: '/growth/ai-cognition/tools-landscape' },
-        { text: 'AI 学习路径设计', link: '/growth/ai-cognition/ai-learning-path' }
-      ]
-    },
-    {
-      text: '学习计划',
-      collapsed: false,
-      items: [
-        { text: '学习计划', link: '/growth/learning-plan/' },
-        { text: 'AI 学习计划', link: '/growth/learning-plan/ai/' },
-        { text: '阶段一：LLM 与 Agent 入门', link: '/growth/learning-plan/ai/phase1-llm-agent' },
-        { text: '阶段二：MVP Server 与数据中台', link: '/growth/learning-plan/ai/phase2-mvp-server' },
-        { text: '阶段三：多模态 / 向量 / 知识图谱', link: '/growth/learning-plan/ai/phase3-multimodal-kg' },
-        { text: '阶段四：部署与 MLOps', link: '/growth/learning-plan/ai/phase4-mlops-platform' }
-      ]
-    }
-  ]
-}
-
-/** 生活 /life/ —— 10 篇 */
-function lifeSidebar() {
-  return [
-    {
-      text: '生活',
-      collapsed: false,
-      items: [{ text: '总览', link: '/life/' }]
-    },
-    {
-      text: '财务',
-      collapsed: false,
-      items: [
-        { text: '财务总览', link: '/life/finance/' },
-        { text: '理财认知入门', link: '/life/finance/money-mindset' },
-        { text: '记账与月度复盘', link: '/life/finance/budget-basics' },
-        { text: '应急金', link: '/life/finance/emergency-fund' }
-      ]
-    },
-    {
-      text: '健康',
-      collapsed: false,
-      items: [
-        { text: '健康总览', link: '/life/health/' },
-        { text: '久坐与肩颈', link: '/life/health/desk-posture' },
-        { text: '运动起步', link: '/life/health/exercise-start' },
-        { text: '睡眠与作息', link: '/life/health/sleep-basics' },
-        { text: '运动健身（兼容入口）', link: '/life/fitness/' }
-      ]
-    }
-  ]
-}
-
-/** 开发工具与环境 /devtools/ —— 23 篇，按「运行时 → 数据库 → 容器 → 编辑器 → 其他」分组 */
-function devtoolsSidebar() {
-  return [
-    {
-      text: '开发工具与环境',
-      collapsed: false,
-      items: [{ text: '总览', link: '/devtools/' }]
-    },
-    {
-      text: '工具生态（体系）',
-      collapsed: true,
-      items: [
-        { text: '开发工具生态', link: '/devtools/development-tools' },
-        { text: '生产力工具', link: '/devtools/productivity-tools' }
-      ]
-    },
-    {
-      text: '语言运行时',
-      collapsed: false,
-      items: [
-        { text: 'JDK 安装与多版本管理', link: '/devtools/jdk' },
-        { text: 'Node.js 安装与版本控制', link: '/devtools/nodejs-install-version' },
-        { text: 'Python 安装与版本控制', link: '/devtools/python-install-version' }
-      ]
-    },
-    {
-      text: '本地数据库',
-      collapsed: false,
-      items: [
-        { text: 'MySQL', link: '/devtools/mysql-local' },
-        { text: 'PostgreSQL', link: '/devtools/postgresql-local' },
-        { text: 'MongoDB', link: '/devtools/mongodb-local' },
-        { text: 'Redis', link: '/devtools/redis-local' },
-        { text: 'Oracle', link: '/devtools/oracle-local' }
-      ]
-    },
-    {
-      text: '容器与排障',
-      collapsed: false,
-      items: [
-        { text: 'Docker 快速上手', link: '/devtools/docker' },
-        { text: '环境常见问题排查', link: '/devtools/troubleshooting' },
-        { text: '一键配置脚本', link: '/devtools/setup-scripts' }
-      ]
-    },
-    {
-      text: '编辑器与构建',
-      collapsed: false,
-      items: [
-        { text: 'IntelliJ IDEA', link: '/devtools/intellij-idea' },
-        { text: 'VS Code', link: '/devtools/vscode' },
-        { text: 'Cursor', link: '/devtools/cursor' },
-        { text: 'Maven', link: '/devtools/maven' },
-        { text: 'Git 版本控制', link: '/devtools/git' }
-      ]
-    },
-    {
-      text: '云端与设计',
-      collapsed: false,
-      items: [
-        { text: 'GitHub Codespaces', link: '/devtools/github-codespaces' },
-        { text: 'Figma', link: '/devtools/figma' }
-      ]
-    },
-    {
-      text: '客户端与其他',
-      collapsed: false,
-      items: [
-        { text: '数据库客户端工具', link: '/devtools/database-tools' },
-        { text: 'API 测试工具', link: '/devtools/api-testing' },
-        { text: '其他实用工具', link: '/devtools/misc-tools' },
-        { text: '工具选型建议', link: '/devtools/tool-selection' }
-      ]
-    }
-  ]
-}
-
-/** 资源库 /resources/ —— 8 篇 */
-function resourcesSidebar() {
-  return [
-    {
-      text: '资源库',
-      collapsed: false,
-      items: [
-        { text: '总览', link: '/resources/' },
-        { text: '学习教程', link: '/resources/learning' },
-        { text: '书籍推荐', link: '/resources/books' },
-        { text: '官方链接与生态', link: '/resources/official-links' },
-        { text: '资源指南', link: '/resources/resource-guide' }
-      ]
-    },
-    {
-      text: '分类收藏',
-      collapsed: false,
-      items: [
-        { text: '收藏', link: '/resources/collections/' },
-        { text: '课程', link: '/resources/courses/' },
-        { text: '工具', link: '/resources/tools/' },
-        { text: '网站', link: '/resources/websites/' }
-      ]
-    }
-  ]
+  return aboutSidebar5()
 }
 
 function industrialSidebar() {
@@ -359,13 +85,13 @@ function industrialSidebar() {
   ]
 }
 
-/** 技术体系：原二级升为侧栏一级，文章仍为二级 */
+/** @deprecated 未挂载；学习笔记总览见 techSidebar5 */
 function techSystemOverviewSidebar() {
   return [
     {
-      text: '技术体系概览',
+      text: '学习笔记',
       collapsed: true,
-      items: [{ text: '技术体系概览', link: '/tech-system/' }]
+      items: [{ text: '总览', link: '/tech-system/' }]
     }
   ]
 }
@@ -392,10 +118,9 @@ function techSystemBackendSidebar() {
       text: '后端总览',
       collapsed: true,
       items: [
-        { text: '后端技术体系', link: '/tech-system/backend/' }
+        { text: '后端工程总览', link: '/tech-system/backend/' }
       ]
     },
-    languageFiveArticles('/tech-system/backend/java', 'Java'),
     languageFiveArticles('/tech-system/backend/python', 'Python', [
       { text: 'Python 技能速成', link: '/tech-system/backend/python/python-skill' }
     ]),
@@ -408,13 +133,9 @@ function techSystemBackendSidebar() {
       items: [
         { text: '问题总览', link: '/tech-system/backend/problems/' },
         { text: '并发', link: '/tech-system/backend/problems/concurrency' },
-        { text: '数据库', link: '/tech-system/backend/problems/database' },
-        { text: 'Redis', link: '/tech-system/backend/problems/redis' },
-        { text: 'MQ', link: '/tech-system/backend/problems/mq' },
         { text: '分布式', link: '/tech-system/backend/problems/distributed' },
         { text: '网络', link: '/tech-system/backend/problems/network' },
-        { text: '性能', link: '/tech-system/backend/problems/performance' },
-        { text: '安全', link: '/tech-system/backend/problems/security' }
+        { text: '性能', link: '/tech-system/backend/problems/performance' }
       ]
     }
   ]
@@ -428,21 +149,6 @@ function techSystemFrontendSidebar() {
       items: [{ text: 'Vue 技术栈', link: '/tech-system/frontend/vue-stack' }]
     },
     {
-      text: 'React 技术栈',
-      collapsed: true,
-      items: [{ text: 'React 技术栈', link: '/tech-system/frontend/react-stack' }]
-    },
-    {
-      text: '移动端',
-      collapsed: true,
-      items: [{ text: '移动端', link: '/tech-system/frontend/mobile' }]
-    },
-    {
-      text: '跨端',
-      collapsed: true,
-      items: [{ text: '跨端', link: '/tech-system/frontend/cross-platform' }]
-    },
-    {
       text: '工程化',
       collapsed: true,
       items: [{ text: '工程化', link: '/tech-system/frontend/engineering' }]
@@ -452,6 +158,14 @@ function techSystemFrontendSidebar() {
 
 function techSystemDatabaseSidebar() {
   return [
+    {
+      text: '总览与工程问题',
+      collapsed: true,
+      items: [
+        { text: '面试总览', link: '/database/overview' },
+        { text: '工程问题', link: '/database/engineering-problems' }
+      ]
+    },
     {
       text: '数据库体系与选型',
       collapsed: true,
@@ -466,6 +180,14 @@ function techSystemDatabaseSidebar() {
       text: 'NoSQL',
       collapsed: true,
       items: [{ text: 'NoSQL', link: '/database/nosql' }]
+    },
+    {
+      text: '时序与向量',
+      collapsed: true,
+      items: [
+        { text: '时序数据库', link: '/database/timeseries' },
+        { text: '向量数据库', link: '/database/vector' }
+      ]
     },
     {
       text: '缓存体系',
@@ -498,6 +220,11 @@ function techSystemDevopsSidebar() {
       items: [{ text: 'CI/CD 流水线', link: '/tech-system/devops/ci-cd-pipeline' }]
     },
     {
+      text: 'Kubernetes 与 K3s',
+      collapsed: true,
+      items: [{ text: 'Kubernetes 与 K3s', link: '/tech-system/devops/k8s-k3s' }]
+    },
+    {
       text: '监控与可观测',
       collapsed: true,
       items: [{ text: '监控与可观测', link: '/tech-system/devops/monitoring-observability' }]
@@ -511,37 +238,6 @@ function techSystemDevopsSidebar() {
       text: 'Windows Docker Desktop',
       collapsed: true,
       items: [{ text: 'Windows Docker Desktop', link: '/tech-system/devops/docker-desktop-windows' }]
-    }
-  ]
-}
-
-function englishSpeakingSidebar() {
-  return [
-    {
-      text: '英语口语',
-      collapsed: false,
-      items: [
-        { text: '模块总览与学习路线', link: '/english-speaking/' },
-        { text: '发音功能说明', link: '/english-speaking/SPEAK_FEATURE_GUIDE' }
-      ]
-    },
-    {
-      text: '发音基础',
-      collapsed: false,
-      items: [
-        { text: '48 音标与发音入门', link: '/english-speaking/phonetics-48' }
-      ]
-    },
-    {
-      text: '句子模板',
-      collapsed: false,
-      items: [
-        { text: '日常通用口语模板', link: '/english-speaking/templates-daily' },
-        { text: '工作沟通口语模板', link: '/english-speaking/templates-work' },
-        { text: '会议表达口语模板', link: '/english-speaking/templates-meeting' },
-        { text: '电话/视频沟通模板', link: '/english-speaking/templates-call' },
-        { text: '社交寒暄口语模板', link: '/english-speaking/templates-social' }
-      ]
     }
   ]
 }
@@ -630,14 +326,13 @@ function appsSidebar(category?: string) {
 /** 功能开发：5 个业务分类（ops 归入技术体系「部署与运维」，文件路径不变） */
 /* ================= 应用矩阵：五类 · 项目矩阵侧栏 ================= */
 
-/** 侧栏只到二级：分类 → 已开发项目。实践文章不再进侧栏，统一收进各分类总览页（/apps/xx/）。
- *  05 暂无项目实例，只展示分类总览 + 一行「暂无实例」。
- *  折叠：分组 collapsed: true，进入栏目只展开当前页所在链路（VitePress 自动展开活动项）。 */
+/** 五类矩阵：项目实例 +（应用侧）技术实践文章。 */
 const MATRIX_GROUPS = [
   {
     title: '01 AI 智能应用',
     appsOverview: '/apps/ai/',
     instancesOverview: '/instances/ai/',
+    practiceKey: 'ai',
     projects: [
       { name: '通用 AI 应用脚手架', link: '/instances/ai/scaffold' },
       { name: 'AI 智能助手', link: '/instances/ai/assistant' },
@@ -650,6 +345,7 @@ const MATRIX_GROUPS = [
     title: '02 工业数字化应用',
     appsOverview: '/apps/industrial/',
     instancesOverview: '/instances/industrial/',
+    practiceKey: 'industrial',
     projects: [
       { name: 'MES 生产执行管理系统', link: '/instances/industrial/mes' },
       { name: 'IIoT 工业物联网监控系统', link: '/instances/industrial/iiot' },
@@ -661,8 +357,9 @@ const MATRIX_GROUPS = [
     title: '03 企业业务应用',
     appsOverview: '/apps/business/',
     instancesOverview: '/instances/business/',
+    practiceKey: 'business',
+    extraPracticeKeys: ['integration'],
     projects: [
-      { name: '平台内核 · OpenBiz', link: '/instances/platform' },
       { name: 'CRM 客户关系管理系统', link: '/instances/business/crm' },
       { name: 'ERP 企业资源管理系统', link: '/instances/business/erp' },
       { name: 'PMS 项目管理系统', link: '/instances/business/pms' },
@@ -675,6 +372,7 @@ const MATRIX_GROUPS = [
     title: '04 效率与自动化工具',
     appsOverview: '/apps/office/',
     instancesOverview: '/instances/tools/',
+    practiceKey: 'office',
     projects: [
       { name: '个人任务与时间管理系统', link: '/instances/tools/task-time' },
       { name: '个人知识库与笔记系统', link: '/instances/tools/notes' },
@@ -685,201 +383,259 @@ const MATRIX_GROUPS = [
     title: '05 多端应用与现场交付',
     appsOverview: '/apps/terminal/',
     instancesOverview: '/apps/terminal/',
+    practiceKey: 'terminal',
     projects: []
   }
 ]
 
-/**
- * 平台内核 · OpenBiz（2026-11-02 调整）：
- *  它是 03 企业业务应用里 CRM / ERP / PMS / OA / BPM / HRM 共用的底座，
- *  但塞在 03 分组里、分组默认折叠，进站根本找不到。
- *  故在「项目实例 · 五类」侧栏把它提到顶层（与「项目实例总表」并列），
- *  03 分组内不再重复；应用矩阵侧栏不变（仍留在 03 下）。
- */
-const PLATFORM_KERNEL_ITEM = { text: '平台内核 · OpenBiz', link: '/instances/platform' }
-
-/**
- * 01 AI 智能应用下的两个二级目录（2026-11-02 调整）：
- *  「AI 内容创作」「AI 商业探索（搞钱）」原先是项目实例侧栏的两个顶层分组，
- *  但它们本质是 01 这条线的实践分支，故下沉为 01 分组内的二级目录，不再与 01–05 平级。
- *  正文位置不变（/instances/ai-creation/、/instances/ai-business/），只改导航层级。
- */
-const AI_SUB_GROUPS = [
-  {
-    text: 'AI 内容创作',
-    collapsed: true,
-    items: [
-      { text: '创作表达总览', link: '/instances/ai-creation/' },
-      { text: 'ModelDesk 架构与本地网关', link: '/instances/ai-creation/modeldesk-architecture' },
-      { text: '用 AI 辅助写技术文章', link: '/instances/ai-creation/ai-writing' },
-      { text: '一稿多发与内容复用', link: '/instances/ai-creation/article-repurpose' },
-      { text: 'AI 生图实践', link: '/instances/ai-creation/ai-image' },
-      { text: 'AI 生视频实践', link: '/instances/ai-creation/ai-video' },
-      { text: '平台选择与个人定位', link: '/instances/ai-creation/platform-positioning' },
-      { text: '持续更新与涨粉节奏', link: '/instances/ai-creation/growth-consistency' },
-      { text: '内容资产管理', link: '/instances/ai-creation/asset-management' },
-      { text: '内容生产流水线搭建', link: '/instances/ai-creation/content-pipeline' }
-    ]
-  }
+/** OpenBiz：不进产品实例主侧栏；仅在 /apps/openbiz/ 内自用，直链可达 */
+const OPENBIZ_SIDEBAR_ITEMS = [
+  { text: '总览', link: '/apps/openbiz/' },
+  { text: '脚手架', link: '/apps/openbiz/scaffold' },
+  { text: '工单系统', link: '/apps/openbiz/workorder' },
+  { text: 'CRM', link: '/apps/openbiz/crm' },
+  { text: 'ERP', link: '/apps/openbiz/erp' },
+  { text: 'PMS', link: '/apps/openbiz/pms' },
+  { text: 'OA', link: '/apps/openbiz/oa' },
+  { text: 'BPM', link: '/apps/openbiz/bpm' },
+  { text: 'MES', link: '/apps/openbiz/mes' },
+  { text: 'IIoT', link: '/apps/openbiz/iiot' }
 ]
 
-/** kind=apps 时「分类总览」指向 /apps/xx/（文章索引），kind=instances 时指向 /instances/xx/（模块总览）。 */
+function openbizSidebar() {
+  return [
+    {
+      text: 'OpenBiz',
+      collapsed: false,
+      items: OPENBIZ_SIDEBAR_ITEMS
+    }
+  ]
+}
+
+/** AI 内容创作：提到产品实例侧栏一级，默认展开 */
+const AI_CREATION_GROUP = {
+  text: 'AI 内容创作',
+  collapsed: true,
+  items: [
+    { text: '创作表达总览', link: '/instances/ai-creation/' },
+    { text: 'ModelDesk 架构与本地网关', link: '/instances/ai-creation/modeldesk-architecture' },
+    { text: '用 AI 辅助写技术文章', link: '/instances/ai-creation/ai-writing' },
+    { text: '一稿多发与内容复用', link: '/instances/ai-creation/article-repurpose' },
+    { text: 'AI 生图实践', link: '/instances/ai-creation/ai-image' },
+    { text: 'AI 生视频实践', link: '/instances/ai-creation/ai-video' },
+    { text: '平台选择与个人定位', link: '/instances/ai-creation/platform-positioning' },
+    { text: '持续更新与涨粉节奏', link: '/instances/ai-creation/growth-consistency' },
+    { text: '内容资产管理', link: '/instances/ai-creation/asset-management' },
+    { text: '内容生产流水线搭建', link: '/instances/ai-creation/content-pipeline' }
+  ]
+}
+
+function practiceItemsForKeys(keys: string[]) {
+  return keys.flatMap((key) => {
+    const cat = APP_CATEGORIES.find((c) => c.key === key)
+    return cat ? cat.items.map(([text, link]) => ({ text, link })) : []
+  })
+}
+
+/** kind=apps：应用实践总览；kind=instances：产品实例总览。顶部只留各自一个入口。 */
 function matrixSidebar(kind: 'apps' | 'instances' = 'apps') {
   const isApps = kind === 'apps'
   return [
     {
-      text: isApps ? '应用矩阵 · 五类' : '项目实例 · 五类',
-      collapsed: false,
-      items: [
-        { text: '应用总览', link: '/apps/' },
-        { text: '项目实例总表', link: '/instances/' },
-        ...(isApps ? [] : [PLATFORM_KERNEL_ITEM])
-      ]
-    },
-    ...MATRIX_GROUPS.map(g => ({
-      text: g.title,
+      text: isApps ? '应用实践' : '产品实例',
       collapsed: true,
       items: [
         {
-          text: isApps ? '分类总览' : '模块总览',
-          link: isApps ? g.appsOverview : g.instancesOverview
-        },
-        ...(g.projects.length
-          ? g.projects
-              .filter(p => isApps || p.link !== PLATFORM_KERNEL_ITEM.link)
-              .map(p => ({ text: p.name, link: p.link }))
-          : [{ text: '暂无实例' }]),
-        // 仅项目实例侧栏、仅 01 分组，追加两个二级目录
-        ...(!isApps && g.title.startsWith('01') ? AI_SUB_GROUPS : [])
+          text: isApps ? '总览' : '总览',
+          link: isApps ? '/apps/' : '/instances/'
+        }
       ]
-    }))
+    },
+    ...(isApps ? [] : [AI_CREATION_GROUP]),
+    ...MATRIX_GROUPS.map((g) => {
+      const practiceKeys = [
+        g.practiceKey,
+        ...((g as { extraPracticeKeys?: string[] }).extraPracticeKeys ?? [])
+      ].filter(Boolean) as string[]
+      const practice = isApps ? practiceItemsForKeys(practiceKeys) : []
+      return {
+        text: g.title,
+        collapsed: true,
+        items: [
+          {
+            text: isApps ? '分类总览' : '模块总览',
+            link: isApps ? g.appsOverview : g.instancesOverview
+          },
+          ...(g.projects.length
+            ? g.projects.map((p) => ({ text: p.name, link: p.link }))
+            : [{ text: '暂无实例', link: g.appsOverview }]),
+          ...(practice.length
+            ? [
+                {
+                  text: '技术实践',
+                  collapsed: true,
+                  items: practice
+                }
+              ]
+            : [])
+        ]
+      }
+    })
   ]
 }
 
 
 /**
- * 解决方案：站内已有的 7 篇方案文章，按主题分三组。
- * 只做归类与汇总，不改动任何文章正文；原 techSidebar5 不再覆盖 /scenarios/，
- * 否则进入「解决方案」栏目会看到整份技术体系菜单，与栏目不符。
+ * 解决方案：洛阳本地业务问题导向（少技术、多业务）。
+ * 技术向文章收入「技术附录」，不占主视线。
  */
 function scenarioSidebar() {
   return [
     {
       text: '解决方案',
-      collapsed: true,
-      items: [{ text: '方案总览', link: '/scenarios/' }]
+      collapsed: false,
+      items: [{ text: '方案总览（洛阳本地）', link: '/scenarios/' }]
     },
     {
-      text: '系统架构',
+      text: '生产制造',
+      collapsed: true,
+      items: [
+        { text: 'MES 问题清单', link: '/scenarios/enterprise-digital/mes' }
+      ]
+    },
+    {
+      text: '仓储物流',
+      collapsed: true,
+      items: [
+        { text: 'WMS 问题清单', link: '/scenarios/enterprise-digital/wms' },
+        { text: '批次效期与追溯', link: '/scenarios/batch-fefo' },
+        { text: '库位分配与上架', link: '/scenarios/location-allocation' },
+        { text: '库存扣减与防超卖', link: '/scenarios/inventory-deduction' }
+      ]
+    },
+    {
+      text: '设备运维',
+      collapsed: true,
+      items: [
+        { text: 'IIoT 问题清单', link: '/scenarios/enterprise-digital/iiot' }
+      ]
+    },
+    {
+      text: '进销存与经营',
+      collapsed: true,
+      items: [
+        { text: 'ERP 问题清单', link: '/scenarios/enterprise-digital/erp' },
+        { text: '经营数据智能化（AI）', link: '/ai/enterprise/01-intelligence/business-data' }
+      ]
+    },
+    {
+      text: '数字化从哪下手',
+      collapsed: true,
+      items: [
+        { text: '四大系统边界全景', link: '/scenarios/enterprise-digital/' }
+      ]
+    },
+    {
+      text: 'AI 怎么用在业务上',
+      collapsed: true,
+      items: [
+        { text: 'AI 赋能 · 总览（含企业全景）', link: '/ai/' },
+        { text: '提效（文档自动化起）', link: '/ai/enterprise/02-efficiency/document-automation' },
+        { text: '智能化（知识起）', link: '/ai/enterprise/01-intelligence/knowledge' },
+        { text: '创新（新产品起）', link: '/ai/enterprise/03-innovation/new-products' }
+      ]
+    },
+    {
+      text: '技术附录',
       collapsed: true,
       items: [
         { text: 'Web 系统架构设计', link: '/scenarios/web-system-design' },
         { text: '秒杀系统架构', link: '/scenarios/seckill' },
-        { text: '多租户与数据隔离', link: '/scenarios/multi-tenant' }
-      ]
-    },
-    {
-      text: '认证与接口',
-      collapsed: true,
-      items: [
-        { text: 'SSO 与 OAuth2 授权', link: '/scenarios/sso' },
-        { text: '对外 API 设计与认证', link: '/scenarios/open-api' },
-        { text: '接口幂等性设计', link: '/scenarios/api-idempotent' }
-      ]
-    },
-    {
-      text: '数据处理',
-      collapsed: true,
-      items: [{ text: '大文件分片与断点续传', link: '/scenarios/large-file' }]
-    },
-    {
-      text: '企业数字化',
-      collapsed: true,
-      items: [
-        { text: '四大系统边界与问题全景', link: '/scenarios/enterprise-digital/' },
-        { text: 'ERP 核心问题清单', link: '/scenarios/enterprise-digital/erp' },
-        { text: 'WMS 核心问题清单', link: '/scenarios/enterprise-digital/wms' },
-        { text: 'MES 核心问题清单', link: '/scenarios/enterprise-digital/mes' },
-        { text: 'IIoT 核心问题清单', link: '/scenarios/enterprise-digital/iiot' },
-        { text: '库存并发扣减与防超卖', link: '/scenarios/inventory-deduction' },
-        { text: '批次效期与 FIFO / FEFO 追溯', link: '/scenarios/batch-fefo' },
-        { text: '库位分配与上架策略', link: '/scenarios/location-allocation' }
+        { text: '多租户与数据隔离', link: '/scenarios/multi-tenant' },
+        { text: 'SSO 与 OAuth2', link: '/scenarios/sso' },
+        { text: '对外 API 设计', link: '/scenarios/open-api' },
+        { text: '接口幂等', link: '/scenarios/api-idempotent' },
+        { text: '大文件分片上传', link: '/scenarios/large-file' }
       ]
     }
   ]
 }
 
 
-/** 技术体系：6 个分类，覆盖 tech-system 与 java/database/redis/framework/mq 等原独立目录 */
+/** 学习笔记（技术体系）完整分类侧栏 */
 function techSidebar5() {
   return [
     {
-      text: '技术体系概览',
+      text: '学习笔记',
       collapsed: true,
       items: [
-        { text: '技术体系概览', link: '/tech-system/' },
-        { text: '后端技术体系', link: '/tech-system/backend/' }
+        { text: '总览', link: '/tech-system/' }
       ]
     },
     {
-      text: '后端五语言速览',
+      text: '后端工程',
       collapsed: true,
       items: [
-        languageFiveArticles('/tech-system/backend/java', 'Java'),
+        { text: '后端工程总览', link: '/tech-system/backend/' },
+        {
+          text: 'Java',
+          collapsed: true,
+          items: [
+            { text: '五篇速览', link: '/tech-system/backend/java/' },
+            { text: '01 语言基础', link: '/tech-system/backend/java/01-basics' },
+            { text: '02 核心能力', link: '/tech-system/backend/java/02-core' },
+            { text: '03 框架与生态', link: '/tech-system/backend/java/03-frameworks' },
+            { text: '04 工程实践', link: '/tech-system/backend/java/04-engineering' },
+            { text: '05 常见问题', link: '/tech-system/backend/java/05-faq' },
+            { text: 'Java 基础总览', link: '/java/base-overview' },
+            { text: '面向对象编程', link: '/java/oop' },
+            { text: '集合框架', link: '/java/collections' },
+            { text: '多线程基础与线程池', link: '/java/thread-basics' },
+            { text: '并发编程核心机制', link: '/java/concurrency-core' },
+            { text: 'JVM 内存模型', link: '/java/jvm' },
+            { text: 'Java 8 新特性', link: '/java/java8-features' },
+            { text: '异常处理与 IO 流', link: '/java/exception-io' },
+            { text: '反射与注解机制', link: '/java/reflection-annotation' },
+            { text: '场景实战：并发调优', link: '/java/concurrency-scenario' },
+            { text: '框架总览', link: '/framework/overview' },
+            { text: 'Spring 核心', link: '/framework/spring-core' },
+            { text: 'Spring MVC', link: '/framework/spring-mvc' },
+            { text: 'Bean 生命周期与循环依赖', link: '/framework/bean-lifecycle' },
+            { text: '事务传播机制', link: '/framework/transaction-propagation' },
+            { text: '事务失效分析', link: '/framework/transaction-scenario' },
+            { text: 'Spring 多线程与高并发', link: '/framework/concurrency-spring' },
+            { text: '本地缓存 Caffeine/Guava', link: '/framework/local-cache' },
+            { text: 'SpringBoot 原理', link: '/framework/springboot-principle' },
+            { text: 'SpringCloud 微服务', link: '/framework/springcloud-microservice' },
+            { text: 'MyBatis / MyBatis-Plus', link: '/framework/mybatis' },
+            { text: 'Flowable 工作流', link: '/tech-system/backend/flowable-bpmn' },
+            { text: 'Flowable 企业级扩展', link: '/tech-system/backend/flowable-enterprise-extensions' },
+            { text: 'SpringBoot 概述', link: '/springboot/overview' },
+            { text: '前后台管理系统技术栈', link: '/springboot/tech-stack' },
+            { text: '单例模式与线程安全', link: '/design-patterns/singleton' },
+            { text: '工厂与策略模式', link: '/design-patterns/factory' },
+            { text: '观察者与装饰器模式', link: '/design-patterns/observer-decorator' },
+            { text: '代理与模板方法', link: '/design-patterns/proxy-template' },
+            { text: '重构烂代码实战', link: '/design-patterns/scenario' }
+          ]
+        },
         languageFiveArticles('/tech-system/backend/python', 'Python', [
           { text: 'Python 技能清单', link: '/tech-system/backend/python/python-skill' }
         ]),
         languageFiveArticles('/tech-system/backend/nodejs', 'Node.js / TypeScript'),
         languageFiveArticles('/tech-system/backend/go', 'Go'),
-        languageFiveArticles('/tech-system/backend/csharp', 'C#')
-      ]
-    },
-    {
-      text: 'Java 后端',
-      collapsed: true,
-      items: [
-        { text: 'Java 基础总览', link: '/java/base-overview' },
-        { text: '面向对象编程', link: '/java/oop' },
-        { text: '集合框架', link: '/java/collections' },
-        { text: '多线程基础与线程池', link: '/java/thread-basics' },
-        { text: '并发编程核心机制', link: '/java/concurrency-core' },
-        { text: 'JVM 内存模型', link: '/java/jvm' },
-        { text: 'Java 8 新特性', link: '/java/java8-features' },
-        { text: '异常处理与 IO 流', link: '/java/exception-io' },
-        { text: '反射与注解机制', link: '/java/reflection-annotation' },
-        { text: '场景实战：并发调优', link: '/java/concurrency-scenario' },
-        { text: '框架总览', link: '/framework/overview' },
-        { text: 'Spring 核心', link: '/framework/spring-core' },
-        { text: 'Spring MVC', link: '/framework/spring-mvc' },
-        { text: 'Bean 生命周期与循环依赖', link: '/framework/bean-lifecycle' },
-        { text: '事务传播机制', link: '/framework/transaction-propagation' },
-        { text: '事务失效分析', link: '/framework/transaction-scenario' },
-        { text: 'Spring 多线程与高并发', link: '/framework/concurrency-spring' },
-        { text: '本地缓存 Caffeine/Guava', link: '/framework/local-cache' },
-        { text: 'SpringBoot 原理', link: '/framework/springboot-principle' },
-        { text: 'SpringCloud 微服务', link: '/framework/springcloud-microservice' },
-        { text: 'MyBatis / MyBatis-Plus', link: '/framework/mybatis' },
-        { text: 'Flowable 工作流', link: '/tech-system/backend/flowable-bpmn' },
-        { text: 'Flowable 企业级扩展', link: '/tech-system/backend/flowable-enterprise-extensions' },
-        { text: 'Spring 常见问题', link: '/framework/spring-faq' },
-        { text: 'SpringBoot 常见问题', link: '/framework/springboot-faq' },
-        { text: '微服务常见问题', link: '/framework/microservice-faq' },
-        { text: 'SpringBoot 概述', link: '/springboot/overview' },
-        { text: '前后台管理系统技术栈', link: '/springboot/tech-stack' },
-        { text: '单例模式与线程安全', link: '/design-patterns/singleton' },
-        { text: '工厂与策略模式', link: '/design-patterns/factory' },
-        { text: '观察者与装饰器模式', link: '/design-patterns/observer-decorator' },
-        { text: '代理与模板方法', link: '/design-patterns/proxy-template' },
-        { text: '重构烂代码实战', link: '/design-patterns/scenario' },
-        { text: '后端问题总览', link: '/tech-system/backend/problems/' },
-        { text: '并发', link: '/tech-system/backend/problems/concurrency' },
-        { text: '数据库', link: '/tech-system/backend/problems/database' },
-        { text: 'Redis', link: '/tech-system/backend/problems/redis' },
-        { text: 'MQ', link: '/tech-system/backend/problems/mq' },
-        { text: '分布式', link: '/tech-system/backend/problems/distributed' },
-        { text: '网络', link: '/tech-system/backend/problems/network' },
-        { text: '性能', link: '/tech-system/backend/problems/performance' },
-        { text: '安全', link: '/tech-system/backend/problems/security' }
+        languageFiveArticles('/tech-system/backend/csharp', 'C#'),
+        {
+          text: '后端问题',
+          collapsed: true,
+          items: [
+            { text: '问题总览', link: '/tech-system/backend/problems/' },
+            { text: '并发', link: '/tech-system/backend/problems/concurrency' },
+            { text: '分布式', link: '/tech-system/backend/problems/distributed' },
+            { text: '网络', link: '/tech-system/backend/problems/network' },
+            { text: '性能', link: '/tech-system/backend/problems/performance' }
+          ]
+        }
       ]
     },
     {
@@ -887,31 +643,37 @@ function techSidebar5() {
       collapsed: true,
       items: [
         { text: 'Vue 技术栈', link: '/tech-system/frontend/vue-stack' },
-        { text: 'React 技术栈', link: '/tech-system/frontend/react-stack' },
-        { text: '移动端', link: '/tech-system/frontend/mobile' },
-        { text: '跨端', link: '/tech-system/frontend/cross-platform' },
-        { text: '工程化', link: '/tech-system/frontend/engineering' },
-        { text: '站点重构与求职作品集', link: '/tech-system/frontend/site-refactor-job-portfolio' }
+        { text: '工程化', link: '/tech-system/frontend/engineering' }
       ]
     },
     {
-      text: '数据库与中间件',
+      text: '数据库',
       collapsed: true,
       items: [
-        { text: '数据库面试总览', link: '/database/overview' },
-        { text: 'MySQL 基础', link: '/database/mysql-basics' },
-        { text: 'SQL 高频题', link: '/database/sql-interview' },
-        { text: 'JOIN 与子查询', link: '/database/join-subquery' },
-        { text: '常用函数与聚合', link: '/database/sql-functions' },
-        { text: 'MySQL 索引原理', link: '/database/mysql-index' },
-        { text: '事务与锁机制', link: '/database/mysql-transaction-lock' },
+        { text: '面试总览（会审会查）', link: '/database/overview' },
+        { text: '工程问题', link: '/database/engineering-problems' },
+        { text: '体系与选型', link: '/database/database-stack' },
+        { text: '关系型', link: '/database/relational' },
+        { text: 'NoSQL', link: '/database/nosql' },
+        { text: '时序库', link: '/database/timeseries' },
+        { text: '向量库', link: '/database/vector' },
+        { text: '缓存体系', link: '/database/caching' },
+        { text: '引擎与基础概念', link: '/database/mysql-basics' },
+        { text: '索引原理', link: '/database/mysql-index' },
+        { text: '事务与锁', link: '/database/mysql-transaction-lock' },
         { text: 'SQL 优化与执行计划', link: '/database/sql-optimization' },
-        { text: '连接池调优', link: '/database/connection-pool' },
         { text: '慢查询排查', link: '/database/slow-query-scenario' },
-        { text: '主从架构与读写分离', link: '/database/master-slave-arch' },
-        { text: '分库分表与全局 ID', link: '/database/sharding' },
-        { text: '本地缓存技术', link: '/database/local-cache' },
+        { text: '连接池', link: '/database/connection-pool' },
+        { text: '主从与读写分离', link: '/database/master-slave-arch' },
+        { text: '分库分表', link: '/database/sharding' }
+      ]
+    },
+    {
+      text: '中间件',
+      collapsed: true,
+      items: [
         { text: 'Redis 总览', link: '/redis/' },
+        { text: 'Redis 工程问题', link: '/redis/engineering-problems' },
         { text: 'Redis 高频速查', link: '/redis/overview' },
         { text: 'Redis 面试连环追问', link: '/redis/interview-chain' },
         { text: '基础原理', link: '/redis/01-basics' },
@@ -927,34 +689,25 @@ function techSidebar5() {
         { text: '实战场景', link: '/redis/10-practice' },
         { text: '缓存架构设计', link: '/redis/cache-scenario' },
         { text: 'MQ 基础与选型', link: '/mq/overview' },
+        { text: 'MQ 工程问题', link: '/mq/engineering-problems' },
         { text: 'MQ 选型对比', link: '/mq/mq-comparison' },
         { text: '消息丢失与可靠性', link: '/mq/message-loss' },
         { text: '重复消费与幂等', link: '/mq/message-duplicate' },
         { text: '消息顺序性', link: '/mq/message-order' },
-        { text: '消息积压与死信', link: '/mq/message-accumulation' },
-        { text: '数据库体系与选型', link: '/database/database-stack' },
-        { text: '关系型数据库', link: '/database/relational' },
-        { text: 'NoSQL', link: '/database/nosql' },
-        { text: '缓存体系', link: '/database/caching' }
+        { text: '消息积压与死信', link: '/mq/message-accumulation' }
       ]
     },
     {
       text: '系统集成',
       collapsed: true,
       items: [
-        { text: '秒杀系统设计', link: '/scenarios/seckill' },
-        { text: '单点登录与 OAuth2', link: '/scenarios/sso' },
-        { text: '接口幂等性设计', link: '/scenarios/api-idempotent' },
-        { text: '大文件分片与断点续传', link: '/scenarios/large-file' },
-        { text: '多租户架构与数据隔离', link: '/scenarios/multi-tenant' },
-        { text: '对外 API 接口开发', link: '/scenarios/open-api' },
-        { text: 'Web 系统架构设计', link: '/scenarios/web-system-design' },
         { text: '跨语言调用（选型）', link: '/tech-system/integration/cross-language-interop' },
         { text: 'HTTP：Node.js ↔ Python', link: '/tech-system/integration/http-node-python' },
         { text: 'Modbus TCP：Node.js ↔ PLC', link: '/tech-system/integration/modbus-tcp-node-plc' },
         { text: 'Modbus TCP：Python ↔ PLC', link: '/tech-system/integration/modbus-tcp-python-plc' },
         { text: 'S7：Node.js ↔ PLC', link: '/tech-system/integration/s7-comm-node-plc' },
         { text: 'S7：Python ↔ PLC', link: '/tech-system/integration/s7-comm-python-plc' },
+        { text: '安全工程问题', link: '/tech-system/security/engineering-problems' },
         { text: 'Web 安全', link: '/tech-system/security/web-security' },
         { text: '安全体系', link: '/tech-system/security/security-stack' }
       ]
@@ -991,14 +744,9 @@ function techSidebar5() {
       text: '部署与运维',
       collapsed: true,
       items: [
-        { text: 'DevOps 总览', link: '/guide/devops/' },
-        { text: 'Docker 实战与面试', link: '/guide/devops/docker-interview' },
-        { text: 'Docker Compose', link: '/guide/devops/docker-compose-interview' },
-        { text: 'Kubernetes', link: '/guide/devops/k8s-interview' },
-        { text: 'CI/CD', link: '/guide/devops/cicd-interview' },
-        { text: '线上问题排查', link: '/guide/devops/monitoring-interview' },
         { text: 'CI/CD 流水线', link: '/tech-system/devops/ci-cd-pipeline' },
         { text: 'Docker 容器化（体系）', link: '/tech-system/devops/docker' },
+        { text: 'Kubernetes 与 K3s', link: '/tech-system/devops/k8s-k3s' },
         { text: '监控与告警（体系）', link: '/tech-system/devops/monitoring' },
         { text: '监控与可观测', link: '/tech-system/devops/monitoring-observability' },
         { text: 'Windows Docker Desktop', link: '/tech-system/devops/docker-desktop-windows' },
@@ -1013,39 +761,67 @@ function techSidebar5() {
         { text: 'Nginx 反向代理与 HTTPS', link: '/apps/ops/nginx-ops' },
         { text: '服务监控与告警', link: '/apps/ops/monitor-alert' },
         { text: '代码质量', link: '/tech-system/practices/code-quality' },
-        { text: '开发实践', link: '/tech-system/practices/development-practices' },
-        { text: '开发工具', link: '/devtools/development-tools' },
-        { text: '效率工具', link: '/devtools/productivity-tools' },
-        { text: '资源指南', link: '/resources/resource-guide' },
-        { text: '行业趋势', link: '/tech-system/trends/industry-trends' }
+        { text: '开发实践', link: '/tech-system/practices/development-practices' }
       ]
     }
   ]
 }
 
-/** AI 赋能：个人赋能与企业赋能两条线。
- *  顺序：总览 → AI 企业 → AI 个人·编程 → AI 个人·商业 → AI 个人·提示词。
- *  路径保持 /ai/* 原结构（enterprise / productivity / business / prompts）。 */
+/** AI 赋能。
+ *  顺序：总览 → 企业（提效 → 智能化 → 创新）
+ *       → AI 个人（职业发展 / 学习成长 / 商业探索 / 生活管理）
+ *  原 productivity / business / prompts 路径保留，挂在对应个人模块下方。 */
 function aiSidebar5() {
   return [
-    { text: '总览', collapsed: false, items: [{ text: '模块总览', link: '/ai/' }] },
+    { text: '总览', collapsed: false, items: [
+      { text: 'AI 赋能 · 总览', link: '/ai/' }
+    ] },
     {
-      // 企业赋能：面向团队 / 组织的 AI 落地，与个人提效分开。
-      text: 'AI 企业',
+      text: 'AI 企业 — 提效',
       collapsed: true,
       items: [
-        { text: '企业赋能总览', link: '/ai/enterprise/' }
+        { text: '01 文档与资料自动化', link: '/ai/enterprise/02-efficiency/document-automation' },
+        { text: '02 数据整理与报表自动化', link: '/ai/enterprise/02-efficiency/data-reporting' },
+        { text: '03 办公协作与内容生成', link: '/ai/enterprise/02-efficiency/office-content' },
+        { text: '04 客户沟通与服务提效', link: '/ai/enterprise/02-efficiency/customer-service' },
+        { text: '05 企业业务流程自动化', link: '/ai/enterprise/02-efficiency/process-automation' },
+        { text: '06 多系统协同与自动执行', link: '/ai/enterprise/02-efficiency/multi-system' }
       ]
     },
     {
-      // 个人赋能 · 编程：AI 辅助开发与日常自动化，原 productivity 目录。
-      text: 'AI 个人 — 编程',
+      text: 'AI 企业 — 智能化',
       collapsed: true,
       items: [
+        { text: '00 智能化方案怎么选', link: '/ai/enterprise/01-intelligence/solution-matrix' },
+        { text: '01 企业知识智能化', link: '/ai/enterprise/01-intelligence/knowledge' },
+        { text: '02 经营数据智能化', link: '/ai/enterprise/01-intelligence/business-data' },
+        { text: '03 生产制造智能化', link: '/ai/enterprise/01-intelligence/manufacturing' },
+        { text: '04 设备运维智能化', link: '/ai/enterprise/01-intelligence/equipment' },
+        { text: '05 企业视觉智能化', link: '/ai/enterprise/01-intelligence/vision' }
+      ]
+    },
+    {
+      text: 'AI 企业 — 创新',
+      collapsed: true,
+      items: [
+        { text: '01 AI 新产品与新服务', link: '/ai/enterprise/03-innovation/new-products' },
+        { text: '02 AI 驱动客户运营', link: '/ai/enterprise/03-innovation/customer-ops' },
+        { text: '03 个性化产品与服务', link: '/ai/enterprise/03-innovation/personalization' },
+        { text: '04 AI 驱动新业务模式', link: '/ai/enterprise/03-innovation/new-business-models' }
+      ]
+    },
+    {
+      // 编程实践 + 编程/Agent 提示词并入「AI 编程」分类
+      text: 'AI 个人 — 职业发展',
+      collapsed: true,
+      items: [
+        { text: '模块总览', link: '/ai/personal/career/' },
+        { text: 'AI 编程', link: '/ai/personal/career/ai-coding' },
+        { text: '求职规划', link: '/ai/personal/career/job-planning' },
         { text: 'AI 辅助编程工作流', link: '/ai/productivity/ai-coding-workflow' },
         { text: 'AI 工具与选型', link: '/ai/productivity/tool-selection' },
         {
-          text: 'AI编程提示词',
+          text: '开发 Spec / Agents / Skills / Rules',
           collapsed: true,
           items: [
             { text: '开发前', link: '/ai/productivity/dev-spec/01-foundation' },
@@ -1059,15 +835,34 @@ function aiSidebar5() {
         { text: '用 AI 写自动化脚本', link: '/ai/productivity/automation-scripts' },
         { text: '用 AI 解决一个真实问题', link: '/ai/productivity/problem-solving' },
         { text: '文档、周报与沟通提效', link: '/ai/productivity/docs-and-report' },
-        { text: '提效复盘', link: '/ai/productivity/efficiency-review' }
+        { text: '提效复盘', link: '/ai/productivity/efficiency-review' },
+        { text: '提示词 · 编程开发', link: '/ai/prompts/coding' },
+        { text: '提示词 · 角色与系统', link: '/ai/prompts/agent' }
       ]
     },
     {
-      // 个人赋能 · 商业：副业 / 变现 / MVP，原 business 目录。
-      text: 'AI 个人 — 商业',
+      // 学习类提示词并入「技术学习 / 知识管理」
+      text: 'AI 个人 — 学习成长',
       collapsed: true,
       items: [
-        { text: '商业探索总览', link: '/ai/business/' },
+        { text: '模块总览', link: '/ai/personal/growth/' },
+        { text: '技术学习', link: '/ai/personal/growth/tech-learning' },
+        { text: '英语学习', link: '/ai/personal/growth/english' },
+        { text: '知识管理', link: '/ai/personal/growth/knowledge-mgmt' },
+        { text: '提示词库总览', link: '/ai/prompts/' },
+        { text: '提示词 · 学习与理解', link: '/ai/prompts/learning' }
+      ]
+    },
+    {
+      // 写作/创意提示词并入「内容运营」
+      text: 'AI 个人 — 商业探索',
+      collapsed: true,
+      items: [
+        { text: '模块总览', link: '/ai/personal/income/' },
+        { text: '商业研究', link: '/ai/personal/income/business-research' },
+        { text: '产品服务', link: '/ai/personal/income/product-service' },
+        { text: '内容运营', link: '/ai/personal/income/content-ops' },
+        { text: '经营管理', link: '/ai/personal/income/business-mgmt' },
         { text: '从身边挖掘真实需求', link: '/ai/business/demand-mining' },
         { text: '机会评估框架', link: '/ai/business/opportunity-scan' },
         { text: '副业方向选择与设计', link: '/ai/business/side-business-design' },
@@ -1075,126 +870,60 @@ function aiSidebar5() {
         { text: '低成本 MVP 验证', link: '/ai/business/mvp-validation' },
         { text: 'AI 内容变现案例', link: '/ai/business/case-ai-content' },
         { text: '开发者工具变现案例', link: '/ai/business/case-dev-tools' },
-        { text: '项目复盘模板', link: '/ai/business/retro-notes' }
+        { text: '项目复盘模板', link: '/ai/business/retro-notes' },
+        { text: '提示词 · 写作与表达', link: '/ai/prompts/writing' },
+        { text: '提示词 · 创意与内容', link: '/ai/prompts/creation' }
       ]
     },
     {
-      // 个人赋能 · 提示词：六类可复制模板。
-      text: 'AI 个人 — 提示词',
+      // 分析决策提示词并入「辅助决策」
+      text: 'AI 个人 — 生活管理',
       collapsed: true,
       items: [
-        { text: '提示词库总览', link: '/ai/prompts/' },
-        { text: '编程开发', link: '/ai/prompts/coding' },
-        { text: '写作与表达', link: '/ai/prompts/writing' },
-        { text: '分析与决策', link: '/ai/prompts/analysis' },
-        { text: '学习与理解', link: '/ai/prompts/learning' },
-        { text: '创意与内容', link: '/ai/prompts/creation' },
-        { text: '角色与系统提示词', link: '/ai/prompts/agent' }
+        { text: '模块总览', link: '/ai/personal/life/' },
+        { text: '个人管理', link: '/ai/personal/life/personal-mgmt' },
+        { text: '家庭管理', link: '/ai/personal/life/family-mgmt' },
+        { text: '辅助决策', link: '/ai/personal/life/decision-assist' },
+        { text: '提示词 · 分析与决策', link: '/ai/prompts/analysis' }
+      ]
+    },
+    {
+      text: 'AI 个人 — AI 应用开发',
+      collapsed: true,
+      items: [
+        { text: '总览 · 八大核心模块', link: '/ai/personal/ai-dev/' },
+        { text: '01 模型接入与管理', link: '/ai/personal/ai-dev/01-model-api' },
+        { text: '02 Prompt 工程', link: '/ai/personal/ai-dev/02-prompt' },
+        { text: '03 RAG 知识库', link: '/ai/personal/ai-dev/03-rag' },
+        { text: '04 Agent 智能体', link: '/ai/personal/ai-dev/04-agent' },
+        { text: '05 Workflow 工作流编排', link: '/ai/personal/ai-dev/05-workflow' },
+        { text: '06 MCP 与外部工具集成', link: '/ai/personal/ai-dev/06-mcp-tools' },
+        { text: '07 多模态 AI', link: '/ai/personal/ai-dev/07-multimodal' },
+        { text: '08 AI 工程化与评估', link: '/ai/personal/ai-dev/08-engineering' }
       ]
     }
   ]
 }
 
-/** 关于我：个人介绍 / 学习与输出 / 工作经历 / 技术能力 / 简历 */
+/** 关于我：文章平铺，无二级分组 */
 function aboutSidebar5() {
   return [
     {
-      text: '个人介绍',
-      collapsed: true,
+      text: '关于我',
+      collapsed: false,
       items: [
         { text: '个人介绍', link: '/about/' },
-        { text: '我的理念', link: '/about/philosophy' }
-      ]
-    },
-    {
-      text: '学习与输出',
-      collapsed: true,
-      items: [
-        { text: '费曼式输出与复盘', link: '/about/learn-by-doing' }
-      ]
-    },
-    {
-      text: '工作经历',
-      collapsed: true,
-      items: [{ text: '工作与项目经历（详见简历）', link: '/guide/my-resume' }]
-    },
-    {
-      text: '技术能力',
-      collapsed: true,
-      items: [
-        { text: '技术体系总览', link: '/tech-system/' },
-        { text: '应用与项目实践', link: '/apps/' }
-      ]
-    },
-    {
-      text: '简历与联系方式',
-      collapsed: true,
-      items: [
-        { text: '个人简历', link: '/guide/my-resume' },
-        { text: 'GitHub', link: 'https://github.com/gao-shu' }
+        { text: '我的理念', link: '/about/philosophy' },
+        { text: '面试准备指南', link: '/about/interview' },
+        { text: '个人简历', link: '/about/my-resume' }
       ]
     }
   ]
 }
 
-/** 学习笔记总入口：技术体系 + 面试/成长/工具等笔记分区 */
+/** 学习笔记入口页与技术体系共用同一套侧栏 */
 function notesSidebar() {
-  return [
-    {
-      text: '学习笔记',
-      collapsed: false,
-      items: [
-        { text: '笔记总览', link: '/notes/' },
-        { text: '最近更新', link: '/notes/recent' }
-      ]
-    },
-    {
-      text: '技术体系',
-      collapsed: false,
-      items: [
-        { text: '技术体系总览', link: '/tech-system/' },
-        { text: 'Java', link: '/java/base-overview' },
-        { text: '数据库', link: '/database/overview' },
-        { text: 'Redis', link: '/redis/' },
-        { text: '框架与中间件', link: '/framework/overview' },
-        { text: '消息队列', link: '/mq/overview' }
-      ]
-    },
-    {
-      text: '学习与生活',
-      collapsed: false,
-      items: [
-        { text: '就业与面试', link: '/guide/' },
-        { text: '成长与目标', link: '/growth/' },
-        { text: '生活记录', link: '/life/' },
-        { text: '开发工具', link: '/devtools/' },
-        { text: '资源收藏', link: '/resources/' },
-        { text: '英语口语', link: '/english-speaking/' },
-        { text: '更多索引', link: '/more/' }
-      ]
-    }
-  ]
-}
-
-/** 其他内容：暂时未归入主栏目的旧文章，保留原路径并通过入口可达 */
-function moreSidebar() {
-  return [
-    {
-      text: '其他内容',
-      collapsed: true,
-      items: [
-        { text: '内容索引', link: '/more/' },
-        { text: '笔记总览', link: '/notes/' },
-        { text: '就业与面试', link: '/guide/' },
-        { text: '学习与成长', link: '/growth/' },
-        { text: '生活记录', link: '/life/' },
-        { text: '开发工具', link: '/devtools/' },
-        { text: '资源收藏', link: '/resources/' },
-        { text: '英语口语', link: '/english-speaking/' },
-        { text: '我的开源', link: '/open-source/' }
-      ]
-    }
-  ]
+  return techSidebar5()
 }
 
 const base = '/my-vitepress-site/'
@@ -1236,10 +965,10 @@ export default defineConfig({
       { text: 'AI 赋能', link: '/ai/', activeMatch: '^\\/ai(\\/|$)' },
       {
         text: '学习笔记',
-        link: '/notes/',
-        activeMatch: '^\\/(notes|tech-system|java|database|redis|framework|mq|guide|growth|life|devtools|resources|english-speaking|more)(\\/|$)'
+        link: '/tech-system/',
+        activeMatch: '^\\/(notes|tech-system|java|database|redis|framework|mq|network-linux|design-patterns|springboot)(\\/|$)'
       },
-      { text: '关于我', link: '/about/', activeMatch: '^\\/about(\\/|$)' }
+      { text: '关于我', link: '/about/', activeMatch: '^\\/(about|guide)(\\/|$)' }
     ],
 
     sidebar: {
@@ -1252,22 +981,12 @@ export default defineConfig({
           ]
         }
       ],
-      '/plan/': [
-        {
-          text: '建设计划',
-          collapsed: true,
-          items: [
-            { text: '30 天建设计划', link: '/plan/' },
-            { text: '内容映射表', link: '/plan/mapping' },
-            { text: 'P0 审计报告（2026-10-30）', link: '/plan/job-portfolio-p0-audit-2026-10-30' }
-          ]
-        }
-      ],
-      // 功能开发（5 类）；ops 归技术体系，单独挂载以保持侧栏一致
-      '/apps/ops/': techSidebar5(),
+      // 产品实例 / 应用实践；OpenBiz、部署运维不进主侧栏
       '/apps/': matrixSidebar('apps'),
+      '/apps/ops/': techSidebar5(),
+      '/apps/openbiz/': openbizSidebar(),
       '/instances/': matrixSidebar('instances'),
-      // 技术体系（6 类）：合并原 java/database/redis/framework/mq 等独立目录
+      // 技术体系 / 学习笔记
       '/tech-system/': techSidebar5(),
       '/java/': techSidebar5(),
       '/database/': techSidebar5(),
@@ -1285,16 +1004,7 @@ export default defineConfig({
       '/about/': aboutSidebar5(),
       // 学习笔记总入口
       '/notes/': notesSidebar(),
-      // 其他栏目：各自独立侧栏（2026-10-31 修复 —— 原 11 个路径共用 moreSidebar，230 篇无导航入口）
-      '/more/': moreSidebar(),
-      '/guide/': guideSidebar(),
-      '/resume/': resumeSidebar(),
-      '/life/': lifeSidebar(),
-      '/growth/': growthSidebar(),
-      '/devtools/': devtoolsSidebar(),
-      '/resources/': resourcesSidebar(),
-      '/english-speaking/': englishSpeakingSidebar(),
-      '/open-source/': moreSidebar()
+      '/guide/': guideSidebar()
     },
 
     // 本地全文搜索
@@ -1323,7 +1033,14 @@ export default defineConfig({
     },
 
     socialLinks: [
-      { icon: 'github', link: 'https://github.com/gao-shu', ariaLabel: 'GitHub' },
+      {
+        icon: {
+          // 内联 SVG，避免依赖 api.iconify.design（国内常加载失败导致图标空白）
+          svg: '<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>'
+        },
+        link: 'https://github.com/gao-shu',
+        ariaLabel: 'GitHub'
+      },
       {
         icon: {
           svg: '<svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Gitee</title><path fill="#C71D23" d="M11.984 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.016 0zm6.09 5.333c.328 0 .593.266.592.593v1.482a.594.594 0 0 1-.593.592H9.777c-.982 0-1.778.796-1.778 1.778v5.63c0 .327.266.592.593.592h5.63c.982 0 1.778-.796 1.778-1.778v-.296a.593.593 0 0 0-.592-.593h-4.15a.592.592 0 0 1-.592-.592v-1.482a.593.593 0 0 1 .593-.592h6.815c.327 0 .593.265.593.592v3.408a4 4 0 0 1-4 4H5.926a.593.593 0 0 1-.593-.593V9.778a4.444 4.444 0 0 1 4.445-4.444h8.296Z"/></svg>'

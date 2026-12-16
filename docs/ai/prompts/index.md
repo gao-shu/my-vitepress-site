@@ -1,13 +1,14 @@
 # 提示词库 · 六类
 
-> 我自己常用的一套提示词，按用途分六类、共 78 条。每条都能直接复制，占位符用【】标出。
+> 我自己常用的一套提示词，按用途分六类、共 77 条。每条都能直接复制，占位符用【】标出。  
+> 已按用途拆进四模块：编程/Agent→职业发展，总览+学习→学习成长，写作/创意→商业探索，分析→生活管理。本目录保留不删。
 
 | 类型 | 我每次必填的东西 | 条数 | 入口 |
 |---|---|---|---|
 | 编程开发 | 技术栈、现有约束、报错原文 | 29 | [编程开发](/ai/prompts/coding) |
 | 写作与表达 | 读者是谁、篇幅、语气 | 12 | [写作与表达](/ai/prompts/writing) |
 | 分析与决策 | 对比维度、权重、证据来源 | 10 | [分析与决策](/ai/prompts/analysis) |
-| 学习与理解 | 我的现有水平、目标深度 | 9 | [学习与理解](/ai/prompts/learning) |
+| 学习与理解 | 我的现有水平、目标深度 | 8 | [学习与理解](/ai/prompts/learning) |
 | 创意与内容 | 受众、平台、我的素材 | 10 | [创意与内容](/ai/prompts/creation) |
 | 角色与系统提示词 | 职责边界、输出结构、拒答条件 | 8 | [角色与系统提示词](/ai/prompts/agent) |
 
@@ -38,4 +39,4 @@
 
 ---
 
-延伸：[AI 辅助编程工作流](/ai/productivity/ai-coding-workflow) · [AI 工具与选型](/ai/productivity/tool-selection)
+延伸：[AI 辅助编程工作流](/ai/productivity/ai-coding-workflow) · [AI 工具与选型](/ai/productivity/tool-selection) · [AI 应用开发 · 八大核心模块](/ai/personal/ai-dev/)
