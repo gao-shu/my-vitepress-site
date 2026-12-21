@@ -1,6 +1,9 @@
 # AI 生产力
 
-> 把想法变成行动 —— 用 AI 真正把事情做出来。
+> **写给自己用**：把想法变成行动，用 AI 把我手头的事真正做出来。  
+> 已并入侧栏 **AI 个人 — 职业发展**（AI 编程分类下）；本目录保留不删。  
+> 分类职责见 [AI 编程](/ai/personal/career/ai-coding)。  
+> 企业侧（洛阳本地）见 [AI 企业](/ai/enterprise/)。
 
 ## 方向
 
@@ -30,7 +33,6 @@
 | 文章 | 一句话说明 |
 |------|-----------|
 | [用 AI 写自动化脚本](/ai/productivity/automation-scripts) | 从生成到上线的安全流程：先方案后代码、危险操作 dry-run、cron、日志与告警 |
-| [个人智能体搭建入门](/growth/ai-cognition/agent-basics) | Agent = 模型 + 工具 + 循环，最小可用 Agent 怎么搭，何时用工作流何时用 Agent |
 
 ### 实际问题解决
 

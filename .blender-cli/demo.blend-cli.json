@@ -1,0 +1,359 @@
+{
+  "version": "1.0",
+  "name": "demo",
+  "scene": {
+    "unit_system": "metric",
+    "unit_scale": 1.0,
+    "frame_start": 1,
+    "frame_end": 250,
+    "frame_current": 1,
+    "fps": 24
+  },
+  "render": {
+    "engine": "CYCLES",
+    "resolution_x": 1280,
+    "resolution_y": 720,
+    "resolution_percentage": 100,
+    "samples": 64,
+    "use_denoising": true,
+    "film_transparent": false,
+    "output_format": "PNG",
+    "output_path": "./render/"
+  },
+  "world": {
+    "background_color": [
+      0.12,
+      0.14,
+      0.18
+    ],
+    "use_hdri": false,
+    "hdri_path": null,
+    "hdri_strength": 1.0
+  },
+  "objects": [
+    {
+      "id": 0,
+      "name": "BaseCube",
+      "type": "MESH",
+      "mesh_type": "cube",
+      "location": [
+        0,
+        0,
+        0.5
+      ],
+      "rotation": [
+        0,
+        0,
+        18
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "visible": true,
+      "material": 0,
+      "modifiers": [],
+      "keyframes": [],
+      "parent": null,
+      "mesh_params": {
+        "size": 2.0
+      }
+    },
+    {
+      "id": 1,
+      "name": "Ball",
+      "type": "MESH",
+      "mesh_type": "sphere",
+      "location": [
+        2.1,
+        0.2,
+        0.8
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "visible": true,
+      "material": 1,
+      "modifiers": [
+        {
+          "type": "subdivision_surface",
+          "name": "Subdivision Surface",
+          "bpy_type": "SUBSURF",
+          "params": {
+            "levels": 2,
+            "render_levels": 3,
+            "use_creases": false
+          }
+        }
+      ],
+      "keyframes": [],
+      "parent": null,
+      "mesh_params": {
+        "radius": 1.0,
+        "segments": 32,
+        "rings": 16
+      }
+    },
+    {
+      "id": 2,
+      "name": "Ground",
+      "type": "MESH",
+      "mesh_type": "plane",
+      "location": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        8,
+        8,
+        1
+      ],
+      "visible": true,
+      "material": 2,
+      "modifiers": [],
+      "keyframes": [],
+      "parent": null,
+      "mesh_params": {
+        "size": 2.0
+      }
+    },
+    {
+      "id": 3,
+      "name": "Suzanne",
+      "type": "MESH",
+      "mesh_type": "monkey",
+      "location": [
+        -2.1,
+        0.15,
+        1.05
+      ],
+      "rotation": [
+        8,
+        12,
+        32
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "visible": true,
+      "material": 0,
+      "modifiers": [
+        {
+          "type": "subdivision_surface",
+          "name": "Subdivision Surface",
+          "bpy_type": "SUBSURF",
+          "params": {
+            "levels": 2,
+            "render_levels": 2,
+            "use_creases": false
+          }
+        }
+      ],
+      "keyframes": [],
+      "parent": null,
+      "mesh_params": {}
+    }
+  ],
+  "materials": [
+    {
+      "id": 0,
+      "name": "MatBlue",
+      "type": "principled",
+      "color": [
+        0.12,
+        0.38,
+        0.92,
+        1
+      ],
+      "metallic": 0.15,
+      "roughness": 0.28,
+      "specular": 0.5,
+      "emission_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha": 1.0,
+      "use_backface_culling": false
+    },
+    {
+      "id": 1,
+      "name": "MatOrange",
+      "type": "principled",
+      "color": [
+        0.98,
+        0.42,
+        0.08,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.32,
+      "specular": 0.5,
+      "emission_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha": 1.0,
+      "use_backface_culling": false
+    },
+    {
+      "id": 2,
+      "name": "MatGray",
+      "type": "principled",
+      "color": [
+        0.62,
+        0.62,
+        0.64,
+        1
+      ],
+      "metallic": 0.0,
+      "roughness": 0.55,
+      "specular": 0.5,
+      "emission_color": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "emission_strength": 0.0,
+      "alpha": 1.0,
+      "use_backface_culling": false
+    }
+  ],
+  "cameras": [
+    {
+      "id": 0,
+      "name": "Cam",
+      "type": "PERSP",
+      "location": [
+        6.8,
+        -6.4,
+        4.6
+      ],
+      "rotation": [
+        62,
+        0,
+        48
+      ],
+      "focal_length": 45,
+      "sensor_width": 36.0,
+      "clip_start": 0.1,
+      "clip_end": 1000.0,
+      "dof_enabled": false,
+      "dof_focus_distance": 10.0,
+      "dof_aperture": 2.8,
+      "is_active": true
+    }
+  ],
+  "lights": [
+    {
+      "id": 0,
+      "name": "KeySun",
+      "type": "SUN",
+      "location": [
+        3,
+        -2,
+        8
+      ],
+      "rotation": [
+        -50,
+        0,
+        35
+      ],
+      "color": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "power": 4.5,
+      "angle": 0.00918
+    },
+    {
+      "id": 1,
+      "name": "Fill",
+      "type": "AREA",
+      "location": [
+        -5,
+        -3,
+        4
+      ],
+      "rotation": [
+        50,
+        0,
+        -40
+      ],
+      "color": [
+        0.55,
+        0.7,
+        1.0
+      ],
+      "power": 80,
+      "size": 1.0,
+      "size_y": 1.0,
+      "shape": "RECTANGLE"
+    },
+    {
+      "id": 2,
+      "name": "Rim",
+      "type": "AREA",
+      "location": [
+        1.5,
+        5,
+        3.5
+      ],
+      "rotation": [
+        70,
+        0,
+        180
+      ],
+      "color": [
+        1.0,
+        0.92,
+        0.8
+      ],
+      "power": 40,
+      "size": 1.0,
+      "size_y": 1.0,
+      "shape": "RECTANGLE"
+    }
+  ],
+  "collections": [
+    {
+      "id": 0,
+      "name": "Collection",
+      "objects": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "visible": true
+    }
+  ],
+  "metadata": {
+    "created": "2026-12-07T14:30:08.788193",
+    "modified": "2026-12-07T14:30:08.788193",
+    "software": "blender-cli 1.0"
+  }
+}

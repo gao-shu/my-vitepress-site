@@ -1,43 +1,40 @@
-# 技术体系
+# 学习笔记
 
-本站「技术体系」面向 **初级 / 中级开发**，用来梳理学习路线与知识地图。偏中高级的内容（分布式一致性、云原生、LLM 微调、数仓 / 大数据等）暂不下线，只在对应章节标注为选修。
+个人技术笔记总览（原「技术体系」）。面向 **初级 / 中级开发**，按侧栏分类复习与查阅。偏中高级内容（分布式一致性、云原生、LLM 微调、数仓 / 大数据等）暂不下线，只在对应章节标为选修。找某篇优先用右上角 **搜索**。
 
 ## 🏗️ 核心技术栈
 
-### 后端技术栈
+### 后端工程
 
-沉淀判断，不是教程：[后端技术体系](/tech-system/backend/)。每种语言统一五篇：基础 → 核心 → 框架 → 工程 → 常见问题。
+按 **洛阳本地市场 × 个人** 两条线看语言取舍（不是教程）。入口：[后端工程总览](/tech-system/backend/)。
 
-- **Java**：[五篇速览](/tech-system/backend/java/)（含 Spring，不拆两组）
-- **Python**：[五篇速览](/tech-system/backend/python/) · [技能速成](/tech-system/backend/python/python-skill)
-- **TypeScript**：[五篇速览](/tech-system/backend/nodejs/)（Node 运行时）
-- **Go**：[五篇速览](/tech-system/backend/go/)
-- **C#**：[五篇速览](/tech-system/backend/csharp/)
-- **后端问题**：[并发 / 库 / Redis / MQ / 分布式…](/tech-system/backend/problems/)
+- **本地默认**：Java 业务中台 + Vue/TS 全栈；Python 做企业 AI 叠层  
+- **个人线**：同一套 TS / Python 养提效与作品；Go / C# 按需  
 
-Java 主线的深度专题另在技术体系之外维护：
+**Java 主线**（侧栏置顶）：[五篇](/tech-system/backend/java/) · [基础](/java/base-overview) · [框架](/framework/overview) · [SpringBoot](/springboot/overview)
 
-- [Java 语言与并发](/java/base-overview) — 集合、JVM、线程池、并发核心机制
-- [框架与中间件](/framework/overview) — Spring 核心、事务、MyBatis、SpringCloud
-- [SpringBoot 实践](/springboot/overview) — 概述与前后台管理系统技术栈
+**其它四门五篇**： [Python](/tech-system/backend/python/) · [TS](/tech-system/backend/nodejs/) · [Go](/tech-system/backend/go/) · [C#](/tech-system/backend/csharp/)
+
+**后端问题**：[并发 / 分布式 / 网络 / 性能](/tech-system/backend/problems/)
 
 ### 前端技术栈
 
 - [Vue 技术栈](/tech-system/frontend/vue-stack) — Vue 3、组合式 API、Pinia
-- [React 技术栈](/tech-system/frontend/react-stack) — React 18、Hooks、Redux、Next.js
 - [前端工程化](/tech-system/frontend/engineering) — Vite、TypeScript、测试
-- [移动端开发](/tech-system/frontend/mobile) — React Native、Flutter、PWA
-- [跨平台方案](/tech-system/frontend/cross-platform) — Electron、Tauri、WebAssembly
-- [站点重构与求职作品集](/tech-system/frontend/site-refactor-job-portfolio) — 本站自身的重构复盘
 
 ### 数据库与存储
 
+> AI 时代：JOIN / 函数写法可代写；本站只留 **选型 · 原理 · 慢查 · 扩展**。
+
+- [工程问题](/database/engineering-problems) — 慢查 / 事务 / 死锁（从后端问题迁入）
 - [数据库体系与选型](/database/database-stack) — 关系型 / NoSQL / NewSQL 全景
 - [关系型数据库](/database/relational) — MySQL、PostgreSQL 优化
 - [NoSQL 数据库](/database/nosql) — MongoDB、Redis、Elasticsearch
+- [时序数据库](/database/timeseries) — Influx / Timescale / TDengine；工业点位与监控
+- [向量数据库](/database/vector) — pgvector / Qdrant / Milvus；RAG 与语义检索
 - [缓存系统](/database/caching) — 缓存策略、集群与性能
-- 深入专题：[索引原理](/database/mysql-index) · [事务与锁](/database/mysql-transaction-lock) · [SQL 优化](/database/sql-optimization) · [分库分表](/database/sharding) · [主从架构](/database/master-slave-arch)
-- 中间件：[Redis](/redis/) · [消息队列](/mq/overview)
+- 深入专题：[索引](/database/mysql-index) · [事务与锁](/database/mysql-transaction-lock) · [SQL 优化](/database/sql-optimization) · [慢查询](/database/slow-query-scenario) · [分库分表](/database/sharding) · [主从](/database/master-slave-arch)
+- 中间件：[Redis](/redis/) · [Redis 工程问题](/redis/engineering-problems) · [MQ](/mq/overview) · [MQ 工程问题](/mq/engineering-problems)
 
 > 数仓 / 大数据、分布式存储等偏中高级内容，暂时下线。
 
@@ -74,12 +71,22 @@ Java 主线的深度专题另在技术体系之外维护：
 
 ## 🚀 DevOps 与运维
 
+体系向：
+
 - [Docker 实战](/tech-system/devops/docker) — 镜像构建、多阶段构建、容器编排
+- [Kubernetes 与 K3s](/tech-system/devops/k8s-k3s) — 编排模型、K3s 入门、与 Compose 边界
 - [Docker Desktop（Windows）](/tech-system/devops/docker-desktop-windows) — 开机自启、容器自启、Compose
 - [CI/CD 流水线](/tech-system/devops/ci-cd-pipeline)
 - [监控与告警](/tech-system/devops/monitoring)
 - [监控与可观测性](/tech-system/devops/monitoring-observability) — Prometheus、Grafana、日志、链路追踪
-- 面试向复盘：[DevOps 面试](/guide/devops/)
+
+实践向：
+
+- [Docker 容器化部署](/apps/ops/docker-deploy)
+- [CI/CD 流水线搭建](/apps/ops/ci-cd)
+- [NAS 自托管服务](/apps/ops/nas-selfhost)
+- [Nginx 反向代理与 HTTPS](/apps/ops/nginx-ops)
+- [服务监控与告警](/apps/ops/monitor-alert)
 
 > 云原生 / Service Mesh / IaC 等偏中高级内容，暂时下线。
 
@@ -92,24 +99,5 @@ Java 主线的深度专题另在技术体系之外维护：
 
 - [代码质量](/tech-system/practices/code-quality)
 - [开发实践](/tech-system/practices/development-practices)
-
-## 🛠️ 开发工具与资源
-
-- [开发工具与环境](/devtools/) — IDE、本地数据库、容器、版本控制
-- [资源库](/resources/) — 教程、书籍、官方链接、课程与网站
-
-## 📈 行业趋势
-
-- [行业趋势观察](/tech-system/trends/industry-trends)
-
----
-
-## 开源拆解
-
-以我维护的项目为主（OpenBiz、本地漫创、ModelDesk）：
-
-- [开源拆解](/open-source/)
-
----
 
 💡 每个技术领域会持续更新，涵盖新版本特性、最佳实践和行业趋势。

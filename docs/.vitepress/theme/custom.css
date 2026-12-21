@@ -1,3 +1,29 @@
+/* === 顶栏社交图标：桌面宽度下常驻显示 GitHub + Gitee === */
+@media (min-width: 768px) {
+  .VPNavBarSocialLinks {
+    display: flex !important;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 10;
+  }
+
+  .VPNavBarSocialLinks .VPSocialLink {
+    pointer-events: auto;
+  }
+
+  .VPNavBarSocialLinks .VPSocialLink svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+
+  /* Extra 里只留外观切换，社交图标改由顶栏直出 */
+  .VPNavBarExtra .item.social-links {
+    display: none;
+  }
+}
+
 /* === 应用实例 · 系统详情页增强样式（前缀 sys-，仅用于 instances 详情页） === */
 
 .sys-hero {

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地点详情 · 洛生活</title>
+<link rel="stylesheet" href="assets/luo.css">
+</head>
+<body data-page="index">
+<main class="wrap" id="root"></main>
+<script src="assets/mock.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function initPage() {
+  const root = document.getElementById("root");
+  const id = new URLSearchParams(location.search).get("id");
+  const p = LUO.placeById(id);
+
+  if (!p) {
+    root.append(el(`<div class="empty" style="margin-top:3rem;"><div class="empty-icon">🏛️</div>没有找到这个地点（设计站演示：可从地点列表页点进来）。</div>`));
+    return;
+  }
+
+  document.title = p.name + " · 洛生活";
+  root.append(el(`
+    <section class="detail-hero">
+      ${plate(p)}
+      <button class="fav-btn ${Fav.has(p.id) ? "on" : ""}" data-fav="${p.id}" style="top:1rem;">${Fav.has(p.id) ? "♥" : "♡"}</button>
+      <h1 class="display" style="margin-top:1.2rem;">${p.name}</h1>
+      <div class="tags" style="margin-bottom:.6rem;">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}<span class="tag tag-bronze">⭐ ${p.score} · 热度 ${p.heat}</span></div>
+      <p class="lede">${p.desc}</p>
+    </section>`));
+
+  root.append(el(`
+    <section class="section detail-facts">
+      <div class="fact"><div class="fact-k">地址</div><div class="fact-v">${p.address}</div></div>
+      <div class="fact"><div class="fact-k">营业时间</div><div class="fact-v">${p.hours}</div></div>
+      <div class="fact"><div class="fact-k">费用</div><div class="fact-v">${p.priceText}</div></div>
+      <div class="fact"><div class="fact-k">交通</div><div class="fact-v">${p.transport.join(" · ")}</div></div>
+    </section>`));
+
+  root.append(el(`
+    <section class="section card" style="padding:1.3rem;">
+      <div class="card-title" style="margin-bottom:.6rem;">小贴士</div>
+      ${p.tips.map((t) => `<div style="display:flex; gap:.6rem; padding:.3rem 0; color:var(--muted); font-size:.94rem;"><span style="color:var(--bronze); font-weight:700;">·</span><span>${t}</span></div>`).join("")}
+    </section>`));
+
+  // 关联生活内容
+  const relatedArticles = LUO.articles.filter((a) => a.placeIds.includes(p.id));
+  if (relatedArticles.length) {
+    const s = el(`<section class="section"><div class="section-title-row"><h2 class="section-title">关联内容</h2></div><div class="grid-2" id="ra"></div></section>`);
+    relatedArticles.forEach((a) => s.querySelector("#ra").append(articleCard(a)));
+    root.append(s);
+  }
+
+  // 关联体验方案
+  const relatedPlans = LUO.plans.filter((pl) => pl.stops.some((st) => st.placeId === p.id));
+  if (relatedPlans.length) {
+    const s = el(`<section class="section"><div class="section-title-row"><h2 class="section-title">出现在这些体验方案里</h2></div><div style="display:flex; flex-direction:column; gap:.8rem;" id="rp"></div></section>`);
+    relatedPlans.forEach((pl) => {
+      s.querySelector("#rp").append(el(`
+        <a class="rank-item" href="finder-result.html?plan=${pl.id}">
+          <div style="font-size:1.5rem;">${pl.emoji}</div>
+          <div style="flex:1; min-width:0;">
+            <div style="font-family:var(--serif); font-weight:700; color:var(--pine-deep);">${pl.title}</div>
+            <div style="font-size:var(--fs-small); color:var(--muted);">${pl.duration} · 预算约 ¥${pl.budget} · ${pl.why}</div>
+          </div>
+          <span style="color:var(--bronze);">›</span>
+        </a>`));
+    });
+    root.append(s);
+  }
+}
+</script>
+</body>
+</html>

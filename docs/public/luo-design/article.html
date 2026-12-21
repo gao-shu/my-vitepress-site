@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>内容详情 · 洛生活</title>
+<link rel="stylesheet" href="assets/luo.css">
+</head>
+<body data-page="index">
+<main class="wrap" id="root"></main>
+<script src="assets/mock.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function initPage() {
+  const root = document.getElementById("root");
+  const id = new URLSearchParams(location.search).get("id");
+  const a = LUO.articleById(id);
+
+  if (!a) {
+    root.append(el(`<div class="empty" style="margin-top:3rem;"><div class="empty-icon">📖</div>内容不存在（设计站演示：可从首页或文化频道点进来）。</div>`));
+    return;
+  }
+
+  document.title = a.title + " · 洛生活";
+  const typeLabel = a.type === "culture" ? "洛阳文化 · " + a.topic : "洛阳生活 · " + a.topic;
+
+  root.append(el(`
+    <section class="detail-hero">
+      ${plate({ char: a.char, tone: a.tone, category: typeLabel })}
+      <button class="fav-btn ${Fav.has(a.id) ? "on" : ""}" data-fav="${a.id}" style="top:1rem;">${Fav.has(a.id) ? "♥" : "♡"}</button>
+      <h1 class="display" style="margin-top:1.2rem;">${a.title}</h1>
+      <p class="lede">${a.summary}</p>
+      <div class="card-meta" style="margin-top:.6rem;"><span>${a.date}</span><span class="tag tag-bronze">${typeLabel}</span></div>
+    </section>
+
+    <section class="section article-body">
+      <p class="article-lede" style="margin-bottom:1.8rem;">${a.summary}</p>
+      ${a.paragraphs.map((t) => `<p>${t}</p>`).join("")}
+    </section>`));
+
+  // 关联地点
+  const places = a.placeIds.map((pid) => LUO.placeById(pid)).filter(Boolean);
+  if (places.length) {
+    const s = el(`<section class="section"><div class="section-title-row"><h2 class="section-title">文中的地点</h2><a class="section-more" href="places.html">全部地点 ›</a></div><div style="display:flex; flex-direction:column; gap:.8rem;" id="pl"></div></section>`);
+    places.forEach((p) => s.querySelector("#pl").append(placeRow(p)));
+    root.append(s);
+  }
+}
+</script>
+</body>
+</html>

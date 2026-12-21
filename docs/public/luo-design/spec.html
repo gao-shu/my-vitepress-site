@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>设计规范 · 洛生活</title>
+<link rel="stylesheet" href="assets/luo.css">
+</head>
+<body data-page="spec">
+<main class="wrap">
+  <section>
+    <div class="kicker"><span class="no">S</span><span>V1.0</span></div>
+    <h1 class="display">设计规范</h1>
+    <p class="lede">洛生活设计系统的第一版：色彩、字体、组件与页面清单。后续所有页面迭代都应基于这套规范。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-title-row"><h2 class="section-title">色彩</h2></div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#345B4B;"></div><div class="swatch-info"><div class="sw-name">松柏绿 · 主色</div><code>#345B4B</code> · 品牌与主按钮</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F3EFE6;"></div><div class="swatch-info"><div class="sw-name">暖米白 · 背景</div><code>#F3EFE6</code> · 页面底色</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#B98B55;"></div><div class="swatch-info"><div class="sw-name">古铜金 · 辅助</div><code>#B98B55</code> · 强调与数字</div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#333A35;"></div><div class="swatch-info"><div class="sw-name">深灰绿 · 正文</div><code>#333A35</code> · 长文本</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title-row"><h2 class="section-title">字体与层级</h2></div>
+    <div class="card" style="padding:1.5rem; display:flex; flex-direction:column; gap:1rem;">
+      <div><span class="tag tag-outline">Display</span> <span style="font-family:var(--serif); font-weight:700; font-size:1.8rem; color:var(--pine-deep);">洛阳生活，不止一种。</span> <code style="color:var(--muted);">Noto Serif SC / 宋体 · 仅标题</code></div>
+      <div><span class="tag tag-outline">H2</span> <span style="font-family:var(--serif); font-weight:700; font-size:1.4rem; color:var(--pine-deep);">帮我找体验</span></div>
+      <div><span class="tag tag-outline">Body</span> <span style="color:var(--ink);">正文使用系统无衬线字体，行高 1.75，长文 2.0。</span></div>
+      <div><span class="tag tag-outline">Caption</span> <span style="color:var(--muted); font-size:.85rem;">次级信息 · 灰绿色 #6E7A72</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title-row"><h2 class="section-title">页面清单与导航结构</h2></div>
+    <div class="card" style="padding:1.5rem;">
+      <table style="width:100%; font-size:.92rem; border-collapse:collapse; line-height:2;">
+        <tr style="color:var(--muted); font-size:.8rem; letter-spacing:.08em;"><td>页面</td><td>文件</td><td>状态</td></tr>
+        <tr><td>首页</td><td><a class="section-more" href="index.html">index.html</a></td><td>✅ 完成</td></tr>
+        <tr><td>找体验</td><td><a class="section-more" href="finder.html">finder.html</a></td><td>✅ 完成</td></tr>
+        <tr><td>体验结果</td><td><a class="section-more" href="finder-result.html">finder-result.html</a></td><td>✅ 完成（规则匹配）</td></tr>
+        <tr><td>排行榜</td><td><a class="section-more" href="ranking.html">ranking.html</a></td><td>✅ 完成（6 类榜单）</td></tr>
+        <tr><td>地点列表</td><td><a class="section-more" href="places.html">places.html</a></td><td>✅ 完成（分类 + 搜索）</td></tr>
+        <tr><td>地点详情</td><td><a class="section-more" href="place-detail.html?id=longmen">place-detail.html</a></td><td>✅ 完成</td></tr>
+        <tr><td>洛阳文化</td><td><a class="section-more" href="culture.html">culture.html</a></td><td>✅ 完成</td></tr>
+        <tr><td>内容详情</td><td><a class="section-more" href="article.html?id=a-shuixi">article.html</a></td><td>✅ 完成（杂志排版）</td></tr>
+        <tr><td>我的收藏</td><td><a class="section-more" href="favorites.html">favorites.html</a></td><td>✅ 完成（localStorage）</td></tr>
+        <tr><td>我的</td><td><a class="section-more" href="profile.html">profile.html</a></td><td>✅ 完成</td></tr>
+        <tr><td>设计规范</td><td><span class="section-more">本页</span></td><td>✅ 完成</td></tr>
+      </table>
+      <div class="note-bar" style="margin-top:1rem;">底部导航（小程序端）按微信规范收敛为 5 个入口：首页 / 找体验 / 排行榜 / 地点 / 我的；「洛阳文化」从首页与底部导航「更多」进入。本展示站为完整 6 入口。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title-row"><h2 class="section-title">模拟数据说明</h2></div>
+    <div class="card" style="padding:1.5rem;">
+      <p style="font-size:.94rem; color:var(--muted);">所有页面共用 <code>assets/mock.js</code>：12 个洛阳地点、4 条体验方案、6 篇内容（生活 2 + 文化 4）、6 类排行榜规则。地点字段含价格、时长、兴趣标签、交通与贴士，找体验的规则匹配直接基于这些字段计算。正式开发时仅需替换数据来源，页面渲染逻辑不变。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title-row"><h2 class="section-title">修改记录</h2></div>
+    <div class="card" style="padding:1.5rem; font-size:.92rem; color:var(--muted); line-height:2;">
+      <div><b style="color:var(--pine-deep);">V1.0 · 2026-12-21</b> 首版：11 个页面 + 设计规范，规则匹配找体验，localStorage 收藏。</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title-row"><h2 class="section-title">未完成事项（待评审后进入）</h2></div>
+    <div class="card" style="padding:1.5rem; font-size:.92rem; color:var(--muted); line-height:2;">
+      <div>· 真实图片素材（当前以杂志色板 + 书法字占位，不使用外部图片链接）</div>
+      <div>· 用户反馈表单页（V1.1）</div>
+      <div>· 搜索结果聚合页（V1.1）</div>
+      <div>· 洛阳文化历史年表与人物图谱（V1.1）</div>
+      <div>· 小程序端落地（评审通过后，按本规范转译为 WXSS）</div>
+    </div>
+  </section>
+</main>
+<script src="assets/mock.js"></script>
+<script src="assets/app.js"></script>
+<script>function initPage() {}</script>
+</body>
+</html>

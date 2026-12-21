@@ -1,47 +1,85 @@
-# 解决方案
+# 解决方案 · 洛阳本地常见问题
 
-面向真实业务场景的架构设计与落地实现。每一篇都写清「问题是什么 · 为什么这么做 · 有哪些取舍」，来自实际项目与复盘。
+> 面向**洛阳本地中小企业**常碰到的业务问题，按行业场景分类。  
+> 少写「怎么写代码」，多写「业务卡在哪、为什么难、先从哪下手」。  
+> 技术实现细节收在侧栏「技术附录」，或链到学习笔记。
 
-## 系统架构
+## 分类地图
 
-| 方案 | 解决的问题 |
-|---|---|
-| [Web 系统架构设计与开发实战](/scenarios/web-system-design) | 从零设计中型企业管理系统（CRM/OA/ERP/MES）：技术选型、分层与交付节奏 |
-| [秒杀系统架构设计](/scenarios/seckill) | 十万人抢一百台设备的防超卖与高并发：层层拦截、流量削峰、内存预扣 |
-| [多租户架构设计与数据隔离](/scenarios/multi-tenant) | 一套代码多套数据：字段级 / Schema 级 / 数据库级三种隔离的取舍 |
+| 分类 | 本地常见现象 | 先看什么 |
+|------|--------------|----------|
+| **生产制造** | 工单靠口头、报工乱、返工说不清、质量追不到批次 | [MES 问题清单](/scenarios/enterprise-digital/mes) |
+| **仓储物流** | 账上有货现场没有、批次混放、效期靠人记、拣货乱 | [WMS](/scenarios/enterprise-digital/wms) · [批次效期](/scenarios/batch-fefo) · [库位](/scenarios/location-allocation) |
+| **设备运维** | 设备一停全线等、故障靠老师傅、数据采不上或采了没用 | [IIoT 问题清单](/scenarios/enterprise-digital/iiot) |
+| **进销存与经营** | 销售/采购/库存口径打架、成本算不清、经营会靠 Excel | [ERP 问题清单](/scenarios/enterprise-digital/erp) |
+| **数字化从哪下手** | 想上系统但分不清 ERP/MES/WMS/采集各自管什么 | [四大系统边界](/scenarios/enterprise-digital/) |
+| **AI 怎么用在业务上** | 想上 AI 但不知道先提效、智能化还是创新 | [AI 赋能 · 总览](/ai/) |
 
-## 认证与接口
+## 1. 生产制造
 
-| 方案 | 解决的问题 |
-|---|---|
-| [单点登录（SSO）与第三方授权（OAuth2）](/scenarios/sso) | 多子系统登录一次即可访问；同域与跨域两种解法 |
-| [对外 API 接口设计与开发实战](/scenarios/open-api) | 第三方对接的身份认证方案选型与接口规范 |
-| [接口幂等性设计实战](/scenarios/api-idempotent) | 重复点击与框架自动重试导致的重复扣款、重复下单 |
+车间里最常听到的不是「架构」，而是：工单派不下去、报了工对不上料、不良品说不清从哪来。
 
-## 数据处理
+| 入口 | 业务上解决什么 |
+|------|----------------|
+| [MES 核心问题清单](/scenarios/enterprise-digital/mes) | 工单状态、报工倒冲、在制品、质量追溯 |
 
-| 方案 | 解决的问题 |
-|---|---|
-| [大文件分片上传与断点续传](/scenarios/large-file) | 超大文件不超时、不撑爆内存：分片、并发、合并与秒传 |
+## 2. 仓储物流
 
-## 企业数字化
+仓库侧的核心是「账实一致」和「先发哪批货」——洛阳不少工厂仓还是人盯货。
 
-四套系统的边界、主链路与核心问题清单。每篇都按「问题 → 为什么难 → 解法 → 面试口径」写，可直接当面试稿用。
+| 入口 | 业务上解决什么 |
+|------|----------------|
+| [WMS 核心问题清单](/scenarios/enterprise-digital/wms) | 库存准不准、作业快不快、弱网怎么干 |
+| [批次效期与 FIFO / FEFO](/scenarios/batch-fefo) | 多批次先发哪批、效期怎么控、怎么追溯 |
+| [库位分配与上架](/scenarios/location-allocation) | 货放哪、怎么避免乱放与爆仓 |
+| [库存并发与防超卖](/scenarios/inventory-deduction) | 多端同时扣库存时账怎么守住（偏实现，可后看） |
 
-| 方案 | 解决的问题 |
-|---|---|
-| [四大系统边界与问题全景](/scenarios/enterprise-digital/) | ERP/WMS/MES/IIoT 怎么分工、一条链路怎么串、跨系统四道坎 |
-| [ERP 核心问题清单](/scenarios/enterprise-digital/erp) | MRP 算不准、BOM 变更失控、成本核算失真、账实不符 |
-| [WMS 核心问题清单](/scenarios/enterprise-digital/wms) | 库存四维模型、波次拣货、批次效期、弱网离线作业 |
-| [MES 核心问题清单](/scenarios/enterprise-digital/mes) | 工单状态机、报工倒冲、WIP 对不上、质量追溯断链 |
-| [IIoT 核心问题清单](/scenarios/enterprise-digital/iiot) | 协议碎片、点表字节序、写放大、断线丢数、告警风暴 |
+## 3. 设备运维
 
-### 库存作业技术专题
+设备一停，生产和交期一起停。本地常见是「采不采得上」和「采上来谁看」。
 
-企业数字化下的库存子专题，从技术实现角度讲清库存准确性背后的三个硬骨头。
+| 入口 | 业务上解决什么 |
+|------|----------------|
+| [IIoT 核心问题清单](/scenarios/enterprise-digital/iiot) | 协议杂、断线丢数、告警风暴、数据写爆 |
 
-| 方案 | 解决的问题 |
-|---|---|
-| [库存并发扣减与防超卖](/scenarios/inventory-deduction) | 高并发下不超卖、余额与流水一致：锁 / 乐观锁 / 预扣的取舍 |
-| [批次效期与 FIFO / FEFO 追溯](/scenarios/batch-fefo) | 多批次出库先发哪批、效期如何控、质量如何正反追溯 |
-| [库位分配与上架策略](/scenarios/location-allocation) | 收货后放哪个库位、如何避免乱放与爆仓 |
+## 4. 进销存与经营
+
+老板要的是「这个月到底赚没赚、货够不够」——数在系统里，洞察还在 Excel 里。
+
+| 入口 | 业务上解决什么 |
+|------|----------------|
+| [ERP 核心问题清单](/scenarios/enterprise-digital/erp) | 计划、BOM、成本、账实 |
+| [企业经营数据智能化](/ai/enterprise/01-intelligence/business-data) | 指标问答、经营说明（AI 线） |
+
+## 5. 数字化从哪下手
+
+没分清边界就买软件，是本地最常见的坑之一。
+
+| 入口 | 业务上解决什么 |
+|------|----------------|
+| [四大系统边界与问题全景](/scenarios/enterprise-digital/) | ERP / WMS / MES / IIoT 各管什么、一条链路怎么串 |
+
+## 6. AI 怎么用在业务上
+
+不单独堆技术名词，按业务目标选方向（洛阳企业线）。
+
+| 方向 | 业务目标 | 入口 |
+|------|----------|------|
+| 提效 | 原来的事更快、更省 | [AI 企业 — 提效](/ai/enterprise/02-efficiency/document-automation) |
+| 智能化 | 更好理解信息、辅助决策 | [AI 企业 — 智能化](/ai/enterprise/01-intelligence/knowledge) |
+| 创新 | 新产品、新服务、新收入 | [AI 企业 — 创新](/ai/enterprise/03-innovation/new-products) |
+| 总论 | 三大方向怎么选、怎么试点 | [AI 赋能 · 总览](/ai/) |
+
+## 技术附录（可选）
+
+偏架构与接口实现，面试或开发时再看；**不是洛阳业务选型的主路径**。
+
+| 文章 | 偏什么 |
+|------|--------|
+| [Web 系统架构设计](/scenarios/web-system-design) | 管理系统怎么分层交付 |
+| [秒杀系统架构](/scenarios/seckill) | 高并发抢购（通用题） |
+| [多租户与数据隔离](/scenarios/multi-tenant) | 一套系统多客户 |
+| [SSO / OAuth2](/scenarios/sso) | 多系统登录 |
+| [对外 API](/scenarios/open-api) | 第三方对接 |
+| [接口幂等](/scenarios/api-idempotent) | 重复提交 |
+| [大文件分片上传](/scenarios/large-file) | 大附件上传 |

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>地点 · 洛生活</title>
+<link rel="stylesheet" href="assets/luo.css">
+</head>
+<body data-page="places">
+<main class="wrap">
+  <section>
+    <div class="kicker"><span class="no">04</span><span>数据资产</span></div>
+    <h1 class="display">地点</h1>
+    <p class="lede">地点是洛生活最重要的数据资产之一。这里先按分类浏览，地点详情里有费用、交通、关联内容与历史文化。</p>
+  </section>
+
+  <section class="section">
+    <input id="search-input" type="text" placeholder="搜索地点名称或标签…" style="width:100%; padding:.8rem 1.2rem; border-radius:999px; border:1px solid var(--line); background:var(--paper); font-size:.95rem; margin-bottom:1.2rem; outline:none;">
+    <div class="chip-row" id="cat-tabs" style="margin-bottom:1.4rem;"></div>
+    <div id="place-list" style="display:flex; flex-direction:column; gap:1rem;"></div>
+    <div class="empty" id="place-empty" style="display:none;"><div class="empty-icon">🔍</div>没有匹配的地点，换个关键词试试。</div>
+  </section>
+</main>
+<script src="assets/mock.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function initPage() {
+  const cats = ["全部", "文化古迹", "博物馆", "街区夜游", "美食街区", "公园休闲", "美食体验"];
+  const tabs = document.getElementById("cat-tabs");
+  const list = document.getElementById("place-list");
+  const empty = document.getElementById("place-empty");
+  const search = document.getElementById("search-input");
+  const params = new URLSearchParams(location.search);
+  let current = params.get("cat") && cats.includes(params.get("cat")) ? params.get("cat") : "全部";
+  let interestParam = params.get("cat") && !cats.includes(params.get("cat")) ? params.get("cat") : null;
+
+  cats.forEach((c) => tabs.append(el(`<button class="chip ${c === current ? "on" : ""}" data-cat="${c}">${c}</button>`)));
+
+  function render() {
+    const kw = search.value.trim().toLowerCase();
+    const items = LUO.places.filter((p) => {
+      const catOk = current === "全部"
+        ? (!interestParam || p.interests.includes(interestParam))
+        : p.category === current;
+      const kwOk = !kw || p.name.toLowerCase().includes(kw) || p.tags.some((t) => t.toLowerCase().includes(kw)) || p.desc.toLowerCase().includes(kw);
+      return catOk && kwOk;
+    });
+    empty.style.display = items.length ? "none" : "block";
+    list.innerHTML = "";
+    items.forEach((p) => list.append(placeRow(p)));
+  }
+
+  tabs.addEventListener("click", (e) => {
+    const chip = e.target.closest(".chip");
+    if (!chip) return;
+    current = chip.dataset.cat;
+    tabs.querySelectorAll(".chip").forEach((c) => c.classList.toggle("on", c === chip));
+    render();
+  });
+  search.addEventListener("input", render);
+
+  render();
+}
+</script>
+</body>
+</html>

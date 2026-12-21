@@ -58,7 +58,7 @@ Boot 不是新框架，是 **约定 + 自动配置 + Starter**，把「能跑起
 | 动态数据源 / 读写分离 | 有真实读写压力与运维能力再上 |
 
 N+1、大结果集、无索引条件——框架救不了，要在 SQL 与表设计上解决。  
-相关：[后端问题 · 数据库](/tech-system/backend/problems/database)
+相关：[数据库 · 工程问题](/database/engineering-problems)
 
 ---
 
@@ -89,7 +89,7 @@ N+1、大结果集、无索引条件——框架救不了，要在 SQL 与表设
 | 定时任务 | `@Scheduled` → XXL-JOB | 多实例要抢锁或用分布式调度 |
 | 异步解耦 | 线程池 → MQ | 有削峰/最终一致需求再上 MQ |
 
-相关：[Redis 面试](/redis/overview) · [后端问题 · MQ](/tech-system/backend/problems/mq)
+相关：[Redis 面试](/redis/overview) · [MQ · 工程问题](/mq/engineering-problems)
 
 ---
 

@@ -1,6 +1,7 @@
 # 部署与运维
 
-> Docker、NAS、自托管 —— 让应用跑起来并稳定运行。
+> Docker、NAS、自托管 —— 让应用跑起来并稳定运行。  
+> 本组已归入 [学习笔记 · 部署与运维](/tech-system/)，不再挂在产品实例下。
 
 ## 案例列表
 
@@ -12,6 +13,8 @@
 | [Nginx 反向代理与 HTTPS](/apps/ops/nginx-ops) | 多服务入口分散、证书申请续期、静态缓存压缩、502/404 排查 |
 | [服务监控与告警](/apps/ops/monitor-alert) | 故障发现靠用户投诉、告警泛滥失效、缺少值班与处置流程 |
 
+体系向笔记：[Docker](/tech-system/devops/docker) · [CI/CD](/tech-system/devops/ci-cd-pipeline) · [监控](/tech-system/devops/monitoring)
+
 ---
 
-上一级：[功能开发](/apps/)
+上一级：[学习笔记](/tech-system/)
