@@ -485,8 +485,7 @@ function matrixSidebar(kind: 'apps' | 'instances' = 'apps') {
       text: '独立产品',
       collapsed: true,
       items: [
-        { text: '独立产品总览', link: '/products/' },
-        { text: '洛生活 V1.0 · 产品与视觉设计方案', link: '/products/luoshenghuo' }
+        { text: '洛生活', link: '/products/luoshenghuo' }
       ]
     }])
   ]
