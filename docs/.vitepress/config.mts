@@ -480,7 +480,15 @@ function matrixSidebar(kind: 'apps' | 'instances' = 'apps') {
             : [])
         ]
       }
-    })
+    }),
+    ...(isApps ? [] : [{
+      text: '独立产品',
+      collapsed: true,
+      items: [
+        { text: '独立产品总览', link: '/products/' },
+        { text: '洛生活 V1.0 · 产品与视觉设计方案', link: '/products/luoshenghuo' }
+      ]
+    }])
   ]
 }
 
@@ -926,18 +934,6 @@ function notesSidebar() {
   return techSidebar5()
 }
 
-function productsSidebar() {
-  return [
-    {
-      text: '独立产品',
-      collapsed: false,
-      items: [
-        { text: '总览', link: '/products/' },
-        { text: '洛生活 V1.0 · 产品与视觉设计方案', link: '/products/luoshenghuo' }
-      ]
-    }
-  ]
-}
 
 const base = '/my-vitepress-site/'
 
@@ -968,12 +964,7 @@ export default defineConfig({
       {
         text: '产品实例',
         link: '/instances/',
-        activeMatch: '^\\/(instances|apps)(\\/|$)'
-      },
-      {
-        text: '独立产品',
-        link: '/products/',
-        activeMatch: '^\\/products(\\/|$)'
+        activeMatch: '^\\/(instances|apps|products)(\\/|$)'
       },
       {
         text: '解决方案',
@@ -1004,8 +995,8 @@ export default defineConfig({
       '/apps/ops/': techSidebar5(),
       '/apps/openbiz/': openbizSidebar(),
       '/instances/': matrixSidebar('instances'),
-      // 独立产品（自研产品方案与设计）
-      '/products/': productsSidebar(),
+      // 独立产品（自研产品方案与设计）并入产品实例侧栏
+      '/products/': matrixSidebar('instances'),
       // 技术体系 / 学习笔记
       '/tech-system/': techSidebar5(),
       '/java/': techSidebar5(),
