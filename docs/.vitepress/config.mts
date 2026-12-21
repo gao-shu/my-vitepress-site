@@ -1098,8 +1098,7 @@ export default defineConfig({
         protocol: 'ws'    // WebSocket 协议
       },
       cors: true,  // 启用 CORS，允许跨域访问
-      // 允许所有来源访问（用于端口转发场景）
-      origin: '*',
+      // 不要设置 origin: '*'：Vite 会把它当作资源 URL 前缀，dev 下相对图片路径会变成 */my-vitepress-site/...
       allowedHosts: ['learncom.cn', 'localhost', '.local', '192.168.31.171']
     }
   }
