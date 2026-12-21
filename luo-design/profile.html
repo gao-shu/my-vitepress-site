@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>我的 · 洛生活</title>
+<link rel="stylesheet" href="assets/luo.css">
+</head>
+<body data-page="profile">
+<main class="wrap">
+  <section>
+    <div class="kicker"><span class="no">07</span><span>个人中心</span></div>
+    <h1 class="display">我的</h1>
+    <p class="lede">第一版不做复杂会员体系，只提供探索洛生活所需的基础功能。</p>
+  </section>
+
+  <section class="section">
+    <div class="card" style="padding:1.5rem; display:flex; align-items:center; gap:1.2rem;">
+      <div style="width:64px; height:64px; border-radius:50%; background:linear-gradient(150deg, var(--pine), var(--pine-deep)); display:flex; align-items:center; justify-content:center; color:var(--paper); font-family:var(--serif); font-size:1.6rem; font-weight:700; flex-shrink:0;">洛</div>
+      <div style="flex:1;">
+        <div style="font-family:var(--serif); font-weight:700; font-size:1.2rem; color:var(--pine-deep);">洛阳生活观察员</div>
+        <div style="color:var(--muted); font-size:var(--fs-small); margin-top:.2rem;">设计站演示身份 · 正式版接入微信登录后显示真实昵称</div>
+      </div>
+      <span class="tag tag-bronze">V1.0</span>
+    </div>
+  </section>
+
+  <section class="section" style="display:flex; flex-direction:column; gap:.8rem;" id="menu"></section>
+</main>
+<script src="assets/mock.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function initPage() {
+  const favCount = Fav.all().length;
+  const menu = document.getElementById("menu");
+  const items = [
+    { icon: "♥", label: "我的收藏", desc: "地点、内容与体验方案（当前 " + favCount + " 项）", href: "favorites.html", ok: true },
+    { icon: "🧭", label: "我的探索清单", desc: "由收藏自动生成，按行程分组", href: "favorites.html", ok: true },
+    { icon: "✍️", label: "我的反馈", desc: "提交纠错与建议（正式版提供）", toast: "V1.0 设计稿示意，正式版开放" },
+    { icon: "🕘", label: "浏览记录", desc: "最近看过的地点与内容", toast: "V1.0 设计稿示意，正式版开放" },
+    { icon: "ℹ️", label: "关于洛生活", desc: "产品理念 · 内容来源说明 · 联系方式", toast: "正式版上线时补充" },
+  ];
+  items.forEach((m) => {
+    menu.append(el(`
+      <${m.ok ? "a" : "div"} class="row-card" style="cursor:pointer;" ${m.href ? 'href="' + m.href + '"' : ""}>
+        <div class="row-body">
+          <div class="card-title" style="font-size:1.05rem;"><span style="margin-right:.5rem;">${m.icon}</span>${m.label}</div>
+          <div class="card-desc">${m.desc}</div>
+        </div>
+        <div style="display:flex; align-items:center; padding-right:1.2rem; color:var(--line); font-size:1.2rem;">›</div>
+      </${m.ok ? "a" : "div"}>`));
+    if (m.toast) {
+      menu.lastElementChild.addEventListener("click", () => toast(m.toast));
+    }
+  });
+}
+</script>
+</body>
+</html>
