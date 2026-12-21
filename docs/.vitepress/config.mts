@@ -926,6 +926,19 @@ function notesSidebar() {
   return techSidebar5()
 }
 
+function productsSidebar() {
+  return [
+    {
+      text: '独立产品',
+      collapsed: false,
+      items: [
+        { text: '总览', link: '/products/' },
+        { text: '洛生活 V1.0 · 产品与视觉设计方案', link: '/products/luoshenghuo' }
+      ]
+    }
+  ]
+}
+
 const base = '/my-vitepress-site/'
 
 export default defineConfig({
@@ -958,6 +971,11 @@ export default defineConfig({
         activeMatch: '^\\/(instances|apps)(\\/|$)'
       },
       {
+        text: '独立产品',
+        link: '/products/',
+        activeMatch: '^\\/products(\\/|$)'
+      },
+      {
         text: '解决方案',
         link: '/scenarios/',
         activeMatch: '^\\/scenarios(\\/|$)'
@@ -986,6 +1004,8 @@ export default defineConfig({
       '/apps/ops/': techSidebar5(),
       '/apps/openbiz/': openbizSidebar(),
       '/instances/': matrixSidebar('instances'),
+      // 独立产品（自研产品方案与设计）
+      '/products/': productsSidebar(),
       // 技术体系 / 学习笔记
       '/tech-system/': techSidebar5(),
       '/java/': techSidebar5(),
