@@ -532,7 +532,7 @@ function scenarioSidebar() {
       collapsed: true,
       items: [
         { text: 'ERP 问题清单', link: '/scenarios/enterprise-digital/erp' },
-        { text: '经营数据智能化（AI）', link: '/ai/enterprise/01-intelligence/business-data' }
+        { text: '经营数据智能化（AI）', link: '/ai/enterprise/03-data-decision' }
       ]
     },
     {
@@ -547,9 +547,9 @@ function scenarioSidebar() {
       collapsed: true,
       items: [
         { text: 'AI 赋能 · 总览（含企业全景）', link: '/ai/' },
-        { text: '提效（文档自动化起）', link: '/ai/enterprise/02-efficiency/document-automation' },
-        { text: '智能化（知识起）', link: '/ai/enterprise/01-intelligence/knowledge' },
-        { text: '创新（新产品起）', link: '/ai/enterprise/03-innovation/new-products' }
+        { text: '提效（文档自动化起）', link: '/ai/enterprise/01-office-process' },
+        { text: '智能化（知识起）', link: '/ai/enterprise/02-knowledge' },
+        { text: '创新（新产品起）', link: '/ai/enterprise/07-product-innovation' }
       ]
     },
     {
@@ -775,138 +775,100 @@ function techSidebar5() {
 }
 
 /** AI 赋能。
- *  顺序：总览 → 企业（提效 → 智能化 → 创新）
- *       → AI 个人（职业发展 / 学习成长 / 商业探索 / 生活管理）
- *  原 productivity / business / prompts 路径保留，挂在对应个人模块下方。 */
+ *  01 · AI 应用开发（11 个模块）
+ *  02 · AI 企业应用（7 个业务场景）
+ *  03 · AI 个人应用（4 个使用场景 + 实践文章 + 提示词库） */
 function aiSidebar5() {
   return [
     { text: '总览', collapsed: false, items: [
       { text: 'AI 赋能 · 总览', link: '/ai/' }
     ] },
     {
-      text: 'AI 企业 — 提效',
-      collapsed: true,
+      text: '01 · AI 应用开发',
+      collapsed: false,
       items: [
-        { text: '01 文档与资料自动化', link: '/ai/enterprise/02-efficiency/document-automation' },
-        { text: '02 数据整理与报表自动化', link: '/ai/enterprise/02-efficiency/data-reporting' },
-        { text: '03 办公协作与内容生成', link: '/ai/enterprise/02-efficiency/office-content' },
-        { text: '04 客户沟通与服务提效', link: '/ai/enterprise/02-efficiency/customer-service' },
-        { text: '05 企业业务流程自动化', link: '/ai/enterprise/02-efficiency/process-automation' },
-        { text: '06 多系统协同与自动执行', link: '/ai/enterprise/02-efficiency/multi-system' }
+        { text: '总览 · 技术体系与学习路线', link: '/ai/ai-dev/' },
+        { text: '01 模型接入与管理', link: '/ai/ai-dev/01-model-api' },
+        { text: '02 Prompt 与上下文工程', link: '/ai/ai-dev/02-prompt' },
+        { text: '03 RAG 与知识库', link: '/ai/ai-dev/03-rag' },
+        { text: '04 Agent 智能体', link: '/ai/ai-dev/04-agent' },
+        { text: '05 Workflow 工作流', link: '/ai/ai-dev/05-workflow' },
+        { text: '06 MCP 与工具集成', link: '/ai/ai-dev/06-mcp-tools' },
+        { text: '07 多模态 AI', link: '/ai/ai-dev/07-multimodal' },
+        { text: '08 AI 安全与权限治理', link: '/ai/ai-dev/08-security-governance' },
+        { text: '09 AI 工程化与应用架构', link: '/ai/ai-dev/09-engineering-architecture' },
+        { text: '10 AI 本地化与私有化部署', link: '/ai/ai-dev/10-local-deployment' },
+        { text: '11 AI 评估与性能优化', link: '/ai/ai-dev/11-evaluation-performance' }
       ]
     },
     {
-      text: 'AI 企业 — 智能化',
+      text: '02 · AI 企业应用',
       collapsed: true,
       items: [
-        { text: '00 智能化方案怎么选', link: '/ai/enterprise/01-intelligence/solution-matrix' },
-        { text: '01 企业知识智能化', link: '/ai/enterprise/01-intelligence/knowledge' },
-        { text: '02 经营数据智能化', link: '/ai/enterprise/01-intelligence/business-data' },
-        { text: '03 生产制造智能化', link: '/ai/enterprise/01-intelligence/manufacturing' },
-        { text: '04 设备运维智能化', link: '/ai/enterprise/01-intelligence/equipment' },
-        { text: '05 企业视觉智能化', link: '/ai/enterprise/01-intelligence/vision' }
+        { text: '总览 · 7 个业务场景', link: '/ai/enterprise/' },
+        { text: '01 办公与流程自动化', link: '/ai/enterprise/01-office-process' },
+        { text: '02 企业知识与信息管理', link: '/ai/enterprise/02-knowledge' },
+        { text: '03 数据分析与经营决策', link: '/ai/enterprise/03-data-decision' },
+        { text: '04 生产制造与设备管理', link: '/ai/enterprise/04-manufacturing-equipment' },
+        { text: '05 质量检测与视觉识别', link: '/ai/enterprise/05-quality-vision' },
+        { text: '06 客户服务与营销', link: '/ai/enterprise/06-customer-marketing' },
+        { text: '07 AI 产品与业务创新', link: '/ai/enterprise/07-product-innovation' }
       ]
     },
     {
-      text: 'AI 企业 — 创新',
+      text: '03 · AI 个人应用',
       collapsed: true,
       items: [
-        { text: '01 AI 新产品与新服务', link: '/ai/enterprise/03-innovation/new-products' },
-        { text: '02 AI 驱动客户运营', link: '/ai/enterprise/03-innovation/customer-ops' },
-        { text: '03 个性化产品与服务', link: '/ai/enterprise/03-innovation/personalization' },
-        { text: '04 AI 驱动新业务模式', link: '/ai/enterprise/03-innovation/new-business-models' }
-      ]
-    },
-    {
-      // 编程实践 + 编程/Agent 提示词并入「AI 编程」分类
-      text: 'AI 个人 — 职业发展',
-      collapsed: true,
-      items: [
-        { text: '模块总览', link: '/ai/personal/career/' },
-        { text: 'AI 编程', link: '/ai/personal/career/ai-coding' },
-        { text: '求职规划', link: '/ai/personal/career/job-planning' },
-        { text: 'AI 辅助编程工作流', link: '/ai/productivity/ai-coding-workflow' },
-        { text: 'AI 工具与选型', link: '/ai/productivity/tool-selection' },
+        { text: '总览 · 4 个使用场景', link: '/ai/personal/' },
+        { text: '职业发展', link: '/ai/personal/career' },
+        { text: '学习成长', link: '/ai/personal/growth' },
+        { text: '商业探索', link: '/ai/personal/income' },
+        { text: '生活管理', link: '/ai/personal/life' },
         {
-          text: '开发 Spec / Agents / Skills / Rules',
+          text: '编程与提效',
           collapsed: true,
           items: [
-            { text: '开发前', link: '/ai/productivity/dev-spec/01-foundation' },
-            { text: '开发中', link: '/ai/productivity/dev-spec/02-lifecycle' },
-            { text: '开发后', link: '/ai/productivity/dev-spec/03-quality' },
-            { text: 'Agents', link: '/ai/productivity/dev-spec/agents' },
-            { text: 'Skills', link: '/ai/productivity/dev-spec/skills' },
-            { text: 'Rules', link: '/ai/productivity/dev-spec/rules' }
+            { text: 'AI 辅助编程工作流', link: '/ai/personal/ai-coding-workflow' },
+            { text: 'AI 工具与选型', link: '/ai/personal/tool-selection' },
+            { text: '用 AI 写自动化脚本', link: '/ai/personal/automation-scripts' },
+            { text: '用 AI 解决一个真实问题', link: '/ai/personal/problem-solving' },
+            { text: '文档、周报与沟通提效', link: '/ai/personal/docs-and-report' },
+            { text: '提效复盘', link: '/ai/personal/efficiency-review' },
+            { text: 'AI 编程提示词 · 开发前', link: '/ai/personal/dev-spec-01-foundation' },
+            { text: 'AI 编程提示词 · 开发中', link: '/ai/personal/dev-spec-02-lifecycle' },
+            { text: 'AI 编程提示词 · 开发后', link: '/ai/personal/dev-spec-03-quality' },
+            { text: 'Agents', link: '/ai/personal/dev-spec-agents' },
+            { text: 'Skills', link: '/ai/personal/dev-spec-skills' },
+            { text: 'Rules', link: '/ai/personal/dev-spec-rules' }
           ]
         },
-        { text: '用 AI 写自动化脚本', link: '/ai/productivity/automation-scripts' },
-        { text: '用 AI 解决一个真实问题', link: '/ai/productivity/problem-solving' },
-        { text: '文档、周报与沟通提效', link: '/ai/productivity/docs-and-report' },
-        { text: '提效复盘', link: '/ai/productivity/efficiency-review' },
-        { text: '提示词 · 编程开发', link: '/ai/prompts/coding' },
-        { text: '提示词 · 角色与系统', link: '/ai/prompts/agent' }
-      ]
-    },
-    {
-      // 学习类提示词并入「技术学习 / 知识管理」
-      text: 'AI 个人 — 学习成长',
-      collapsed: true,
-      items: [
-        { text: '模块总览', link: '/ai/personal/growth/' },
-        { text: '技术学习', link: '/ai/personal/growth/tech-learning' },
-        { text: '英语学习', link: '/ai/personal/growth/english' },
-        { text: '知识管理', link: '/ai/personal/growth/knowledge-mgmt' },
-        { text: '提示词库总览', link: '/ai/prompts/' },
-        { text: '提示词 · 学习与理解', link: '/ai/prompts/learning' }
-      ]
-    },
-    {
-      // 写作/创意提示词并入「内容运营」
-      text: 'AI 个人 — 商业探索',
-      collapsed: true,
-      items: [
-        { text: '模块总览', link: '/ai/personal/income/' },
-        { text: '商业研究', link: '/ai/personal/income/business-research' },
-        { text: '产品服务', link: '/ai/personal/income/product-service' },
-        { text: '内容运营', link: '/ai/personal/income/content-ops' },
-        { text: '经营管理', link: '/ai/personal/income/business-mgmt' },
-        { text: '从身边挖掘真实需求', link: '/ai/business/demand-mining' },
-        { text: '机会评估框架', link: '/ai/business/opportunity-scan' },
-        { text: '副业方向选择与设计', link: '/ai/business/side-business-design' },
-        { text: '变现路径与定价', link: '/ai/business/monetization-paths' },
-        { text: '低成本 MVP 验证', link: '/ai/business/mvp-validation' },
-        { text: 'AI 内容变现案例', link: '/ai/business/case-ai-content' },
-        { text: '开发者工具变现案例', link: '/ai/business/case-dev-tools' },
-        { text: '项目复盘模板', link: '/ai/business/retro-notes' },
-        { text: '提示词 · 写作与表达', link: '/ai/prompts/writing' },
-        { text: '提示词 · 创意与内容', link: '/ai/prompts/creation' }
-      ]
-    },
-    {
-      // 分析决策提示词并入「辅助决策」
-      text: 'AI 个人 — 生活管理',
-      collapsed: true,
-      items: [
-        { text: '模块总览', link: '/ai/personal/life/' },
-        { text: '个人管理', link: '/ai/personal/life/personal-mgmt' },
-        { text: '家庭管理', link: '/ai/personal/life/family-mgmt' },
-        { text: '辅助决策', link: '/ai/personal/life/decision-assist' },
-        { text: '提示词 · 分析与决策', link: '/ai/prompts/analysis' }
-      ]
-    },
-    {
-      text: 'AI 个人 — AI 应用开发',
-      collapsed: true,
-      items: [
-        { text: '总览 · 八大核心模块', link: '/ai/personal/ai-dev/' },
-        { text: '01 模型接入与管理', link: '/ai/personal/ai-dev/01-model-api' },
-        { text: '02 Prompt 工程', link: '/ai/personal/ai-dev/02-prompt' },
-        { text: '03 RAG 知识库', link: '/ai/personal/ai-dev/03-rag' },
-        { text: '04 Agent 智能体', link: '/ai/personal/ai-dev/04-agent' },
-        { text: '05 Workflow 工作流编排', link: '/ai/personal/ai-dev/05-workflow' },
-        { text: '06 MCP 与外部工具集成', link: '/ai/personal/ai-dev/06-mcp-tools' },
-        { text: '07 多模态 AI', link: '/ai/personal/ai-dev/07-multimodal' },
-        { text: '08 AI 工程化与评估', link: '/ai/personal/ai-dev/08-engineering' }
+        {
+          text: '商业实践',
+          collapsed: true,
+          items: [
+            { text: '从身边挖掘真实需求', link: '/ai/personal/demand-mining' },
+            { text: '机会评估框架', link: '/ai/personal/opportunity-scan' },
+            { text: '副业方向选择与设计', link: '/ai/personal/side-business-design' },
+            { text: '变现路径与定价', link: '/ai/personal/monetization-paths' },
+            { text: '低成本 MVP 验证', link: '/ai/personal/mvp-validation' },
+            { text: 'AI 内容变现案例', link: '/ai/personal/case-ai-content' },
+            { text: '开发者工具变现案例', link: '/ai/personal/case-dev-tools' },
+            { text: '项目复盘模板', link: '/ai/personal/retro-notes' }
+          ]
+        },
+        {
+          text: '提示词库',
+          collapsed: true,
+          items: [
+            { text: '提示词库 · 六类', link: '/ai/personal/prompt-index' },
+            { text: '编程开发', link: '/ai/personal/prompt-coding' },
+            { text: '写作与表达', link: '/ai/personal/prompt-writing' },
+            { text: '分析与决策', link: '/ai/personal/prompt-analysis' },
+            { text: '学习与理解', link: '/ai/personal/prompt-learning' },
+            { text: '创意与内容', link: '/ai/personal/prompt-creation' },
+            { text: '角色与系统提示词', link: '/ai/personal/prompt-agent' }
+          ]
+        }
       ]
     }
   ]

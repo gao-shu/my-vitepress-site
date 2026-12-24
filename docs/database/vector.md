@@ -36,7 +36,7 @@
 
 | 需求 | 去哪 |
 |------|------|
-| RAG / 知识库应用实践 | [AI 知识库](/apps/ai/rag-knowledge-base) · [企业知识智能化](/ai/enterprise/01-intelligence/knowledge) |
+| RAG / 知识库应用实践 | [AI 知识库](/apps/ai/rag-knowledge-base) · [企业知识智能化](/ai/enterprise/02-knowledge) |
 | 关系数据与事务 | [关系型](/database/relational) |
 | 时序点位 | [时序数据库](/database/timeseries) |
 | 全文搜索（非向量） | [NoSQL · 搜索引擎](/database/nosql) |

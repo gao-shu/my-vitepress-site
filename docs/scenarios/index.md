@@ -49,7 +49,7 @@
 | 入口 | 业务上解决什么 |
 |------|----------------|
 | [ERP 核心问题清单](/scenarios/enterprise-digital/erp) | 计划、BOM、成本、账实 |
-| [企业经营数据智能化](/ai/enterprise/01-intelligence/business-data) | 指标问答、经营说明（AI 线） |
+| [企业经营数据智能化](/ai/enterprise/03-data-decision) | 指标问答、经营说明（AI 线） |
 
 ## 5. 数字化从哪下手
 
@@ -65,9 +65,9 @@
 
 | 方向 | 业务目标 | 入口 |
 |------|----------|------|
-| 提效 | 原来的事更快、更省 | [AI 企业 — 提效](/ai/enterprise/02-efficiency/document-automation) |
-| 智能化 | 更好理解信息、辅助决策 | [AI 企业 — 智能化](/ai/enterprise/01-intelligence/knowledge) |
-| 创新 | 新产品、新服务、新收入 | [AI 企业 — 创新](/ai/enterprise/03-innovation/new-products) |
+| 提效 | 原来的事更快、更省 | [AI 企业 — 提效](/ai/enterprise/01-office-process) |
+| 智能化 | 更好理解信息、辅助决策 | [AI 企业 — 智能化](/ai/enterprise/02-knowledge) |
+| 创新 | 新产品、新服务、新收入 | [AI 企业 — 创新](/ai/enterprise/07-product-innovation) |
 | 总论 | 三大方向怎么选、怎么试点 | [AI 赋能 · 总览](/ai/) |
 
 ## 技术附录（可选）
