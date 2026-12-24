@@ -448,6 +448,6 @@ LLM Gateway     模型路由 / Token 统计 / 限流 / 重试
 
 ## 下一步
 
-[03 RAG 与知识库](/ai/ai-dev/rag/01-basics) —— Prompt 决定怎么用好模型已知的东西；要让模型基于企业自己的资料回答，就轮到 RAG。
+[03 RAG 知识库](/ai/ai-dev/03-rag) —— Prompt 决定怎么用好模型已知的东西；要让模型基于企业自己的资料回答，就轮到 RAG。
 
 返回：[AI 应用开发 · 总览](/ai/ai-dev/) · [提示词库](/ai/personal/prompt-index/)

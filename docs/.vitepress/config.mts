@@ -790,19 +790,7 @@ function aiSidebar5() {
         { text: '总览 · 技术体系与学习路线', link: '/ai/ai-dev/' },
         { text: '01 模型接入与管理', link: '/ai/ai-dev/01-model-api' },
         { text: '02 Prompt 与上下文工程', link: '/ai/ai-dev/02-prompt' },
-        {
-          text: '03 RAG 与知识库',
-          link: '/ai/ai-dev/rag/01-basics',
-          collapsed: true,
-          items: [
-            { text: '01 RAG 基础认知', link: '/ai/ai-dev/rag/01-basics' },
-            { text: '02 RAG 工作流程', link: '/ai/ai-dev/rag/02-workflow' },
-            { text: '03 RAG 核心技术', link: '/ai/ai-dev/rag/03-core-tech' },
-            { text: '04 RAG 应用开发', link: '/ai/ai-dev/rag/04-development' },
-            { text: '05 RAG 效果优化', link: '/ai/ai-dev/rag/05-optimization' },
-            { text: '06 RAG 工程应用', link: '/ai/ai-dev/rag/06-engineering' }
-          ]
-        },
+        { text: '03 RAG 与知识库', link: '/ai/ai-dev/03-rag' },
         { text: '04 Agent 智能体', link: '/ai/ai-dev/04-agent' },
         { text: '05 Workflow 工作流', link: '/ai/ai-dev/05-workflow' },
         { text: '06 MCP 与工具集成', link: '/ai/ai-dev/06-mcp-tools' },
